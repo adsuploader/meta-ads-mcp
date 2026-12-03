@@ -4,32 +4,106 @@
 
 <h1 align="center">Ads Uploader: Meta Ads MCP</h1>
 
-<p align="center">The <strong>Meta Ads MCP</strong> server by Ads Uploader lets Claude, ChatGPT, Cursor and Codex analyze, edit and launch Meta (Facebook &amp; Instagram) ads, with an Agent Inbox for anything you want to approve first.</p>
+Read results, edit live campaigns with preview and reversible undo, and bulk launch Meta ads from images, videos or Google Drive. Duplicate campaigns, ad sets and ads, set Agent Inbox approvals per ad account, open agent-created builds in the Ads Uploader web app, and review History with the agent's notes.
 
-<p align="center">
-  <a href="https://adsuploader.com/mcp-meta-ads"><img alt="Website" src="https://img.shields.io/badge/website-adsuploader.com-1a3a5c"></a>
-  <img alt="Model Context Protocol" src="https://img.shields.io/badge/Model_Context_Protocol-server-1a3a5c">
-  <img alt="Meta Ads" src="https://img.shields.io/badge/Meta-Facebook_%26_Instagram-1a3a5c">
-  <a href="https://github.com/adsuploader/meta-ads-mcp/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/adsuploader/meta-ads-mcp?style=flat&color=1a3a5c"></a>
-</p>
+**Requires a paid Ads Uploader plan and a connected Meta account with the permissions for the work you request. MCP access is not included in trials.**
 
----
+[See the workflow](https://adsuploader.com/mcp-meta-ads) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
 
-Connect your AI agent to Ads Uploader and it can read performance, change live campaigns and launch new ads in bulk, using the same launch engine as the Ads Uploader web app. You decide, per ad account, what the agent can do on its own and what waits in the **Agent Inbox** for a person to approve.
+## Install
 
-Requires an existing paid Ads Uploader account with MCP access and a connected Meta account with the necessary permissions. MCP access is not included in trials.
+This bundle includes the hosted MCP connection and four reusable Meta ads skills. The hosted server uses streamable HTTP and OAuth sign-in in your browser.
 
-This repository contains public documentation and connector configuration. Ads Uploader is a proprietary product; its application, backend and MCP server implementation are not included here. See [License](#license) for the scope of reuse permissions.
+### Claude Code plugin
 
-## What it does
+Run these commands inside Claude Code:
 
-- **Analyze.** Query Meta Ads Insights, check campaign health, read account status and spend, see Meta's change history, estimate audience size and delivery, and list audiences, conversions, library media and posts.
-- **Edit live campaigns.** Preview a change, then apply it: budgets, bids, status, ad set targeting and settings, ad creative text and links, and deletes. Every edit is logged, and your agent can undo reversible edits.
-- **Launch in bulk.** Copy the settings of an ad you already run, then build new ads on top of it with new media, copy, CTA, links and targeting, across many campaigns and ad sets in one job.
-- **Approve in the Agent Inbox.** On accounts set to Approval, launches, duplications and edits wait in the Agent Inbox with the current value, the new value and the agent's reason. Approve what you agree with, adjust the rest, or discard it.
-- **Duplicate.** Copy campaigns, ad sets or ads by ID, or duplicate ads by Page post ID so likes, comments and shares carry over.
-- **Every format the web app supports.** Single image and video, carousels, flexible ads, Multi Media ads, partnership ads and Product Showcase, with media from public URLs, a Google Drive folder or local files.
-- **History.** One log of every launch and edit, whether it came from the web app, the MCP or the CLI.
+```text
+/plugin marketplace add adsuploader/meta-ads-mcp
+/plugin install ads-uploader@ads-uploader
+```
+
+The plugin loads the server from the root `.mcp.json` and the four guides from `skills/`. Open `/mcp` and complete Ads Uploader sign-in when authentication is requested.
+
+### Claude.ai, ChatGPT or Cursor custom connector
+
+Add a custom MCP connector using this URL, then complete sign-in and consent in your browser:
+
+```text
+https://adsuploader.com/api/mcp
+```
+
+In Claude.ai, open **Settings > Connectors > Add custom connector**. In ChatGPT, use its custom connector setup if your plan and workspace allow it. In Cursor, add a remote MCP server in settings or use [Add Ads Uploader to Cursor](https://cursor.com/install-mcp?name=ads-uploader&config=eyJ1cmwiOiJodHRwczovL2Fkc3VwbG9hZGVyLmNvbS9hcGkvbWNwIn0%3D).
+
+For Cursor, you can also add this to `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "ads-uploader": {
+      "url": "https://adsuploader.com/api/mcp"
+    }
+  }
+}
+```
+
+The bundle includes `.cursor-plugin/plugin.json`, plus the root Agent Plugins `plugin.json` and `mcp.json` for compatible plugin hosts and directories. Adding only the connector URL connects the tools; it does not install the four local skills.
+
+### Gemini CLI extension
+
+```bash
+gemini extensions install https://github.com/adsuploader/meta-ads-mcp
+```
+
+The extension loads `gemini-extension.json`, its hosted MCP server and the guidance in `GEMINI.md`. Complete OAuth sign-in when Gemini CLI requests authentication.
+
+### Claude Code CLI connection
+
+For the hosted tools without the plugin bundle:
+
+```bash
+claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
+```
+
+Use either the plugin connection or this direct connection to avoid duplicate tool listings.
+
+### Local stdio package
+
+Use the local package when your agent needs to upload files directly from disk. It requires Node.js 18 or later.
+
+```bash
+npm install -g @adsuploader/cli @adsuploader/mcp
+ads login
+```
+
+Configure your MCP host with:
+
+```json
+{
+  "mcpServers": {
+    "ads-uploader": {
+      "command": "ads-mcp"
+    }
+  }
+}
+```
+
+The local package reads the credentials saved by `ads login`. The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check either connection.
+
+### Grok
+
+See [Connect Ads Uploader to Grok](docs/connect-grok.md) for the custom connector URL, prerequisites and example prompts. That connection is awaiting an end-to-end test.
+
+## Included skills
+
+Each skill is a standalone guide with YAML metadata for skill directories and compatible agents. You can use its checklist without an Ads Uploader connection, or copy the skill folder into your host's supported skills location.
+
+| Skill | When to use it |
+| --- | --- |
+| [meta-ads-naming](skills/meta-ads-naming/SKILL.md) | Set campaign, ad set and ad names that stay readable in bulk launches and reports |
+| [meta-creative-testing](skills/meta-creative-testing/SKILL.md) | Plan a creative test with one variable, a budget, a review window and clear decision criteria |
+| [meta-prelaunch-qa](skills/meta-prelaunch-qa/SKILL.md) | Check destinations, tracking, media, identity, budget, schedule and status before launch |
+| [meta-weekly-review](skills/meta-weekly-review/SKILL.md) | Review results and propose pause, scale or refresh decisions with reasons and approval steps |
 
 ## Agent permissions and the Agent Inbox
 
@@ -42,221 +116,74 @@ Each ad account has its own agent settings in the Ads Uploader web app:
 | Agent Launch | Off, Approval or Allowed |
 | Agent Edit | Off, Approval or Allowed |
 
-With **Approval**, nothing reaches Meta until someone approves it in the Agent Inbox. With **Allowed**, the agent runs launches and edits end to end. Mix the two account by account, so scheduled agents can work overnight and leave their proposals for review in the morning.
+With **Approval**, launches, duplications and edit proposals wait in the Agent Inbox until a person approves them. With **Allowed**, launches and direct edits can run without an Inbox decision. Launch and Edit are separate permissions. The agent cannot change these settings through MCP.
 
-## Why Ads Uploader
+## What your agent can do
 
-Built on a decade of hands-on Meta advertising, Ads Uploader gives an agent the Meta (Facebook &amp; Instagram) workflows media buyers already rely on:
-
-- **Template from any live ad.** Copy a proven ad's exact settings, then rebuild on top with new media, copy and targeting.
-- **Real bulk.** Many ads across campaigns and ad sets in a single job, with per-ad and per-ad-set text.
-- **The same engine as the web app.** Agents create exactly what the Ads Uploader uploader would, so a launch from Claude matches a launch from the UI.
-- **Control you choose.** Per-account permissions, the Agent Inbox, previews before anything is created, saved builds you can finish in the web app, and a full History.
-- **Partnership ads.** Uploaded-media partnerships on Facebook and Instagram, and imported Instagram creator posts, with shared or per-ad and per-ad-set sponsors.
-
-Built by a team that runs Meta ads at scale, and used by performance marketers and agencies managing serious Meta budgets.
-
-## Install
-
-### Claude Code
-
-```bash
-claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
-```
-
-### Claude desktop / Claude.ai
-
-Settings → **Connectors** → **Add custom connector** → paste the URL, then complete sign-in and consent in your browser:
-
-```text
-https://adsuploader.com/api/mcp
-```
-
-### ChatGPT
-
-Settings → **Connectors** (custom MCP) → add the server URL `https://adsuploader.com/api/mcp` → sign in when prompted.
-
-### Cursor
-
-[Add Ads Uploader to Cursor](https://cursor.com/install-mcp?name=ads-uploader&config=eyJ1cmwiOiJodHRwczovL2Fkc3VwbG9hZGVyLmNvbS9hcGkvbWNwIn0%3D)
-
-This repository includes an Agent Plugins `plugin.json` and `mcp.json`, plus a `.mcp.json` compatibility file for directory discovery. The plugin connects to the hosted server; authentication happens in your browser.
-
-Add to `~/.cursor/mcp.json` (or a project `.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "ads-uploader": {
-      "url": "https://adsuploader.com/api/mcp"
-    }
-  }
-}
-```
-
-After adding the server, complete the Ads Uploader sign-in and consent prompt. Ask the agent to list your ad accounts to check the connection.
-
-### Grok
-
-Open [Grok Connectors](https://grok.com/connectors), choose **New Connector → Custom**, and enter `https://adsuploader.com/api/mcp`. Follow the authentication prompt. See the [Grok connection guide](docs/connect-grok.md) for prerequisites and example prompts; this host connection is awaiting an end-to-end test.
-
-### Codex
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.ads-uploader]
-command = "npx"
-args = ["mcp-remote", "https://adsuploader.com/api/mcp"]
-```
-
-### Local stdio package
-
-For hosts that need to upload files directly from disk. Requires Node.js 18+.
-
-```bash
-npm install -g @adsuploader/cli @adsuploader/mcp
-ads login
-```
-
-```json
-{
-  "mcpServers": {
-    "ads-uploader": {
-      "command": "ads-mcp"
-    }
-  }
-}
-```
-
-The hosted server authenticates through OAuth in your browser, with no token copying. The local package reads the credentials saved by `ads login`. Ask the agent to *list my ad accounts* to confirm the connection.
-
-## Tools
-
-Every tool carries a display title and read-only / destructive hints so your host can show the right guardrails.
-
-**Accounts and discovery** (read-only)
-
-| Tool | What it does |
+| Workflow | Tools and behavior |
 | --- | --- |
-| `ads_whoami` | Show which Ads Uploader user this session is authenticated as |
-| `ads_list_accounts` / `ads_get_account` | List ad accounts, or read one account's status, currency, timezone, spend and funding |
-| `ads_list_campaigns` / `ads_list_adsets` / `ads_list_ads` | Browse campaigns, ad sets and ads |
-| `ads_get_ad` | One ad with its creative, post links and Meta's review reasons |
-| `ads_list_pages` / `ads_list_posts` | Facebook Pages, connected Instagram accounts and their posts |
-| `ads_list_audiences` / `ads_list_conversions` | Custom, lookalike and saved audiences; pixels and conversions |
-| `ads_list_library_media` | Images and videos in the ad account library |
-| `ads_search_targeting` | Search Meta targeting values |
+| Read results and diagnose delivery | Query Insights with `ads_query_insights`, follow async reports with `ads_get_insights_job`, inspect campaign health, audiences, conversions, library media and Meta change history |
+| Browse accounts and settings | List accounts, campaigns, ad sets, ads and Pages; inspect an ad's creative, post links and rejection reasons |
+| Edit live campaigns | Use `ads_edit_preview` for budgets, bids, status, targeting, ad set settings and supported creative text and link edits; apply a direct plan with `ads_edit_apply` |
+| Undo reversible edits | `ads_edit_undo` prepares a restoration preview; review and apply it through the usual edit flow. Archive and delete cannot be undone |
+| Launch in bulk | Upload images and videos from public HTTPS URLs, a public Google Drive folder or local files through stdio; copy an existing ad's settings and create new ads across campaigns and ad sets |
+| Use supported formats | Single image and video, carousels, flexible ads, Multi Media ads, partnership ads and Product Showcase, subject to the selected source and Meta permissions |
+| Review builds in the web app | Save, read, update or fork builds with `ads_save_build`, `ads_get_build`, `ads_update_build` and `ads_fork_build`; open the returned link in the Ads Uploader uploader |
+| Duplicate | Preview and copy campaigns, ad sets or ads with `ads_duplicate_preview` and `ads_duplicate`. Post ID duplication can preserve the source post's engagement when requested |
+| Review approvals and History | Read Inbox proposals and outcomes, launches and changes, including the agent's reasons and run notes |
+| Manage supporting data | Browse and save presets, manage upload batches, inspect jobs, cancel remaining job work, and send issue reports or feature requests |
 
-**Analyze**
+See [SKILL.md](SKILL.md) for the full tool reference, exact parameters, supported edit types, paging and availability requirements. Tool availability follows the account's access and permissions.
 
-| Tool | What it does |
-| --- | --- |
-| `ads_query_insights` / `ads_get_insights_job` | Query Meta Ads Insights, including async reports |
-| `ads_list_insight_fields` | Supported Insights fields and options |
-| `ads_campaign_health` | Campaign performance, results, budget, issues and learning status |
-| `ads_estimate_delivery` | Predicted audience size and delivery curve |
-| `ads_list_change_history` | Meta's activity log, including changes made in Ads Manager and other tools |
+## A complete workflow
 
-**Edit**
+1. Confirm the signed-in user and the destination Meta ad account.
+2. Read performance and current settings, then explain the proposed change with its reason.
+3. Upload media or reuse an existing source ad, prepare the launch and save a build when useful.
+4. Preview before creating, duplicating or editing. Inspect budgets, status, identities, destinations and warnings.
+5. Respect the account's Launch and Edit modes. Share the Agent Inbox review link when approval is required; otherwise act within the user's approved scope.
+6. Poll the returned job ID until complete and inspect partial failures before retrying.
+7. Share the resulting build or review links and record the reason so the next review can use History.
 
-| Tool | What it does |
-| --- | --- |
-| `ads_edit_preview` | Preview budget, bid, status, targeting, settings, creative and delete changes |
-| `ads_edit_apply` | Apply a previewed edit, or send it to the Agent Inbox on accounts set to Approval |
-| `ads_edit_undo` | Undo a reversible edit |
-| `ads_edit_cancel` | Cancel an edit that hasn't run |
-| `ads_list_edits` / `ads_get_edit` | Browse edits and their results |
+Previews do not launch ads or apply live edits. They can prepare missing media, and an edit preview in Approval mode queues Inbox proposals. A live launch can start spending when its requested status and parent settings allow delivery. Request paused status when you want objects created without starting delivery.
 
-**Agent Inbox and History**
+## Partnership ads
 
-| Tool | What it does |
-| --- | --- |
-| `ads_list_edit_reviews` / `ads_get_edit_review` | Edits waiting for approval and their outcome |
-| `ads_get_launch` / `ads_discard_launch` | Check a launch, or discard one waiting in the Agent Inbox |
-| `ads_list_inbox_history` | What was approved, changed or discarded in the Agent Inbox |
-| `ads_list_history` | Every Ads Uploader launch and edit, from the web app, MCP and CLI |
+Use uploaded media for Facebook or Instagram partnerships, or import a supported existing Instagram creator post. Set the partner and sponsor as shared choices or per ad or ad set where supported. Previews report the effective sponsors and check authorization.
 
-**Presets and saved builds**
-
-| Tool | What it does |
-| --- | --- |
-| `ads_list_presets` / `ads_get_preset` | Browse saved API and ad-text presets |
-| `ads_save_preset` | Save an existing ad as a reusable preset |
-| `ads_list_builds` / `ads_get_build` | Browse saved uploader builds |
-| `ads_save_build` / `ads_update_build` | Create or edit a saved build |
-| `ads_fork_build` / `ads_delete_build` | Fork or delete a saved build |
-
-**Media**
-
-| Tool | What it does |
-| --- | --- |
-| `ads_upload` | Upload media from URLs, a Google Drive folder or disk |
-| `ads_upload_finalize` / `ads_upload_refresh_urls` | Finalize a presigned upload batch or refresh its upload URLs |
-| `ads_list_uploads` / `ads_get_upload` | List batches or poll an import |
-
-**Create and duplicate**
-
-| Tool | What it does |
-| --- | --- |
-| `ads_preview` | Resolve a spec and check Meta permissions and partnership sponsors without creating anything |
-| `ads_create` | Create ads from a full spec or saved build, including partnership ads and Product Showcase |
-| `ads_duplicate_preview` / `ads_duplicate` | Copy campaigns, ad sets or ads by ID |
-| `ads_duplicate_by_post_preview` / `ads_duplicate_by_post` | Duplicate ads by Page post ID, keeping social proof |
-| `ads_list_catalogs` / `ads_list_product_sets` / `ads_get_product_showcase_recommendation` | Catalog products for Product Showcase |
-| `ads_get_job` / `ads_get_duplication` / `ads_cancel_job` | Poll, resume or cancel a running job |
-
-**Feedback**
-
-| Tool | What it does |
-| --- | --- |
-| `ads_report_issue` / `ads_request_feature` | Report a problem or ask for a missing capability |
-
-See [`SKILL.md`](./SKILL.md) for the full per-parameter reference agents should follow.
-
-## Partnership (branded content) ads
-
-`ads_create` and `ads_preview` support partnership ads two ways:
-
-- **Your own uploaded media**, as a partnership on Facebook or Instagram. Choose a partner (the Second Identity) by Page and/or Instagram account, apply it across the whole launch or per ad or ad set, and pick the header mode (both identities, partner-only, or dynamic). An Instagram-only partner is supported.
-- **Import an existing Instagram creator post** by URL, shortcode, source ID or ad code, and set the sponsor and text per ad, per ad set, or shared.
-
-Previews report the effective sponsors per ad and check partnership authorization for the First Identity *before* anything is created. Facebook post imports, mixed post/upload batches, and Threads on imported posts are not supported.
+Facebook post imports for this partnership flow, mixed post and upload batches, and Threads on imported posts are not supported. See the full reference before choosing the source and identity fields.
 
 ## Example prompts
 
-- *"Which ad sets in my Sales campaign spent the most last week without a purchase? Pause them."*
-- *"Raise the daily budget by 20% on any ad set with a CPA under $30 over the last 7 days, and give me the reason for each change."*
-- *"Delete the old test campaigns in this account."* On an account set to Approval, this waits in the Agent Inbox until you approve it.
-- *"Using any ad from my Sales ad set as the template, launch these 100 creatives, with a unique headline and primary text for each."*
-- *"Upload the creatives in this Google Drive folder and build a new campaign with two ads per ad set."*
-- *"Copy my best campaign with a new name and a fresh budget, and keep the copy paused."*
-- *"Duplicate the ad behind this Facebook post into my Retargeting ad set so the likes and comments carry over."*
-- *"What changed in this account yesterday, in Ads Uploader and in Ads Manager?"*
+- "Review last week's spend, purchases, cost per purchase and ROAS. Compare the previous week and propose changes with reasons."
+- "Preview a budget change for these ad sets and show me the current and proposed values before applying it."
+- "Upload this Google Drive folder, copy settings from this ad, and prepare a paused launch with a headline for each creative."
+- "Save the agent's campaign build and give me the web app link so I can finish reviewing it."
+- "Queue these campaign edits in the Agent Inbox for this account and include my weekly review notes."
+- "Preview a copy of this campaign with a new name and budget, keeping the copy paused."
+- "Show me what this agent changed last week, the reasons it gave and the approval outcomes."
 
-## How it works
+## Privacy and security
 
-- **Preview first.** `ads_preview` and `ads_edit_preview` resolve posts, media, permissions and the exact change using read and validate-only calls. They never create or change anything.
-- **Your permissions decide what runs.** On Approval, launches, duplications and edits go to the Agent Inbox and the agent gets a review link. On Allowed, they run straight away.
-- **Hand off to the web app.** The agent can assemble a **saved build** and give you a link. It opens in the Ads Uploader uploader so you can review and launch from the full UI.
-- **Long jobs stay responsive.** The hosted server returns `still_running` with a `jobId` after about 60 seconds so tool calls stay under proxy deadlines; resume with `ads_get_job`.
-- **OAuth, not tokens.** The hosted server authenticates with OAuth 2.1 (PKCE) in your browser.
+The hosted connector authenticates with OAuth and PKCE. It does not ask you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize. The local stdio package uses credentials saved on your machine by `ads login`.
+
+Media you supply is staged and processed for your ad account. Disconnect or revoke the connection when you no longer want it to have access. Read [PRIVACY.md](PRIVACY.md) for data handling and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
+This repository contains public documentation, skills and connector configuration. The hosted Ads Uploader product and its server implementation are not included here.
 
 ## Learn more
 
-- **Docs:** [MCP set-up](https://adsuploader.com/docs/automation/mcp) · [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits) · [Insights](https://adsuploader.com/docs/automation/insights)
-- **Website:** [MCP for Meta Ads](https://adsuploader.com/mcp-meta-ads) · [Agent Inbox](https://adsuploader.com/mcp-meta-ads#agent-inbox)
-- **Walkthrough video:** [Meta Ads MCP with an Agent Inbox](https://www.youtube.com/watch?v=l3N-W4CUQtM)
-- **Security:** [SECURITY.md](./SECURITY.md) · **Privacy:** [PRIVACY.md](./PRIVACY.md)
-
-## Support
-
-Questions or issues: **support@adsuploader.com**
+- [MCP workflow](https://adsuploader.com/mcp-meta-ads)
+- [MCP setup and documentation](https://adsuploader.com/docs/automation/mcp)
+- [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits)
+- [Insights](https://adsuploader.com/docs/automation/insights)
+- [Plans and pricing](https://adsuploader.com/pricing)
+- Support: **support@adsuploader.com**
 
 ## License
 
-The documentation, examples and connector configuration explicitly listed in [LICENSE](./LICENSE) are available under the MIT License. You can reuse and adapt those files while retaining the license and copyright notice. The `license` field in `plugin.json` refers only to this public connector package and the files covered by that license.
+The documentation, examples, skills and connector configuration explicitly listed in [LICENSE](LICENSE) are available under the MIT License. Retain its license and copyright notice when reusing those files. The manifest's `license` field refers to this public connector package.
 
-**Ads Uploader remains proprietary.** The hosted product, application and backend source code, MCP server implementation, API/CLI implementation, and separately distributed npm packages (including `@adsuploader/mcp` and `@adsuploader/cli`) are outside this license. Linking to a package or service does not license its implementation. Service use remains subject to your subscription, permissions and [Terms of Service](https://adsuploader.com/terms-of-service).
+Ads Uploader's hosted service, application, backend, MCP server implementation, API and CLI implementation, and separately distributed npm packages are outside this license. Service use remains subject to your subscription, permissions and [Terms of Service](https://adsuploader.com/terms-of-service).
 
-The `assets/` directory, logos, brand artwork and trademarks are excluded from the MIT license. All rights in excluded material are reserved by their respective owners. No right to imply affiliation or endorsement is granted.
+The `assets/` directory, logos, brand artwork and trademarks are excluded. No right to imply affiliation or endorsement is granted.

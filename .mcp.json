@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "ads-uploader": {
+      "type": "http",
       "url": "https://adsuploader.com/api/mcp"
     }
   }

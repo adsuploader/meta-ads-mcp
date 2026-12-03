@@ -1,0 +1,16 @@
+{
+  "name": "ads-uploader",
+  "description": "Meta ads tools and practical skills for reporting, live campaign edits, bulk launches and approval workflows.",
+  "owner": {
+    "name": "Pingzu Digital LLC",
+    "email": "support@adsuploader.com"
+  },
+  "plugins": [
+    {
+      "name": "ads-uploader",
+      "source": "./",
+      "description": "Read results, preview and edit live Meta campaigns with undo, bulk launch images, videos and Google Drive media, duplicate ads, and review Agent Inbox approvals, saved builds and History with agent notes.",
+      "version": "1.1.0"
+    }
+  ]
+}

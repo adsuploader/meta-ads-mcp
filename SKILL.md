@@ -6,6 +6,8 @@ homepage: https://adsuploader.com
 
 ## Setup
 
+Requires a paid Ads Uploader plan and a connected Meta account with the permissions needed for the requested work. MCP access is not included in trials.
+
 ### Option A: Hosted server (recommended)
 
 Add this URL as a custom MCP connector in Claude.ai, ChatGPT, or Cursor, then complete the sign-in and consent screen in your browser:
@@ -528,11 +530,11 @@ These exist in the `ads` CLI but have no MCP equivalent, so do not send them to 
 
 ## History
 
-Use `ads_list_history` for launches and changes made through Ads Uploader: web Uploader, Duplicator, AI Edits, CLI, MCP and API. It returns the same History page rows, newest first, with readable before/after values and status labels. It requires `accountId`. Optional filters are `days` (7, 30 or 90; default 30), `type` (`all`, `launches` or `changes`; default `all`), `source` (`web`, `duplicator`, `mcp`, `cli` or `api`), `q` (up to 200 characters), and `member` (a 24-character team member ID). Use `limit` (1–100, default 50) and `paging.before` as the next `before` value, keeping the same filters.
+Use `ads_list_history` for launches and changes made through Ads Uploader: web Uploader, Duplicator, AI Edits, CLI, MCP and API. It returns the same History page rows, newest first, with readable before/after values and status labels. It requires `accountId`. Optional filters are `days` (7, 30 or 90; default 30), `type` (`all`, `launches` or `changes`; default `all`), `source` (`web`, `duplicator`, `mcp`, `cli` or `api`), `q` (up to 200 characters), and `member` (a 24-character team member ID). Use `limit` (1-100, default 50) and `paging.before` as the next `before` value, keeping the same filters.
 
 `ads_get_launch` takes `accountId` and a `launchId` from those rows and returns one row per ad (ID, name, status, ad set, campaign, result and error), plus totals and failure messages. Pass `detail: 'full'` for targeting, budgets, schedule, creative settings and media. Both tools are read-only. The History page is open to everyone; reading History through the API, CLI and MCP is in beta, and hosted MCP hides these tools without beta access.
 
-`ads_list_inbox_history` reads retained Agent Inbox suggestions and direct edit outcomes from the last 90 days, newest first, without calling Meta. It returns agent notes, run titles, client names, before/after values and outcomes. Filter by `accountId`, `campaignId`, `since`/`until`, `reviewId` (one run), `status`, `kind` or `action`. Without `accountId` it uses the selected account or, if none is selected, all permitted accounts. Use `limit` (1–100, default 50) and `paging.cursor` as the next `cursor` value, keeping the same filters. Read permission is required and hidden accounts are excluded. It is in the same beta.
+`ads_list_inbox_history` reads retained Agent Inbox suggestions and direct edit outcomes from the last 90 days, newest first, without calling Meta. It returns agent notes, run titles, client names, before/after values and outcomes. Filter by `accountId`, `campaignId`, `since`/`until`, `reviewId` (one run), `status`, `kind` or `action`. Without `accountId` it uses the selected account or, if none is selected, all permitted accounts. Use `limit` (1-100, default 50) and `paging.cursor` as the next `cursor` value, keeping the same filters. Read permission is required and hidden accounts are excluded. It is in the same beta.
 
 `ads_list_change_history` continues to read Meta's ad account activity log, including edits in Ads Manager and other tools. Use `ads_list_history` for activity through Ads Uploader. `ads_list_edits` is deprecated: use `ads_list_history` with `type: "changes"`. `ads_get_edit` still returns an individual edit's full results.
 
@@ -583,7 +585,7 @@ Enable edits with **Agent Edit** on the **Account Permissions** page: an account
 
 Nine account-scoped tools cover edits: `ads_edit_cancel`, `ads_discard_launch`, `ads_edit_preview`, `ads_edit_apply`, `ads_edit_undo`, `ads_list_edits`, `ads_get_edit`, `ads_list_edit_reviews` and `ads_get_edit_review`. The last two are read-only and show proposal statuses and edit IDs. All require `accountId`. Hosted MCP hides these tools without edit access. `ads_get_account` shows effective settings and their source; MCP cannot change them.
 
-Pass `idempotencyKey` (8–128 letters, digits, underscores or hyphens) to `ads_edit_preview` and reuse it after a timeout. Identical requests replay for 24 hours; `PREVIEW_IN_PROGRESS` means retry in a few seconds. A different body needs a new key. Pending suggestions deduplicate across reviews for the same user and account: reused `items` carry `reused: true`, and `summary.new`/`summary.reused` give counts; there is no top-level `reused` array. Items include `reviewId` only when it differs from the response review; `detail: "full"` adds `reusedProposalIds` when non-empty. A slow preview is visible as a `building` review, becoming `open` when complete.
+Pass `idempotencyKey` (8-128 letters, digits, underscores or hyphens) to `ads_edit_preview` and reuse it after a timeout. Identical requests replay for 24 hours; `PREVIEW_IN_PROGRESS` means retry in a few seconds. A different body needs a new key. Pending suggestions deduplicate across reviews for the same user and account: reused `items` carry `reused: true`, and `summary.new`/`summary.reused` give counts; there is no top-level `reused` array. Items include `reviewId` only when it differs from the response review; `detail: "full"` adds `reusedProposalIds` when non-empty. A slow preview is visible as a `building` review, becoming `open` when complete.
 
 Passing `reviewId` moves identical pending suggestions into that review with new proposal IDs and cancels their old copies; moved rows count in both `summary.reused` and `summary.moved`. Suggestions already being applied or in a building review stay there; without `reviewId`, identical pending suggestions are reused where they are.
 

@@ -1,0 +1,25 @@
+{
+  "name": "ads-uploader",
+  "version": "1.1.0",
+  "description": "Read results, preview and edit live Meta campaigns with undo, bulk launch images, videos and Google Drive media, duplicate ads, and review Agent Inbox approvals, saved builds and History with agent notes.",
+  "author": {
+    "name": "Pingzu Digital LLC",
+    "email": "support@adsuploader.com",
+    "url": "https://adsuploader.com"
+  },
+  "homepage": "https://adsuploader.com/docs/automation/mcp",
+  "repository": "https://github.com/adsuploader/meta-ads-mcp",
+  "license": "MIT",
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "advertising",
+    "reporting",
+    "creative-testing",
+    "bulk-upload",
+    "agent-inbox",
+    "skills",
+    "mcp"
+  ]
+}
