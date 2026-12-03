@@ -182,8 +182,10 @@ This repository contains public documentation, skills and connector configuratio
 
 ## License
 
-The documentation, examples, skills and connector configuration explicitly listed in [LICENSE](LICENSE) are available under the MIT License. Retain its license and copyright notice when reusing those files. The manifest's `license` field refers to this public connector package.
+The documentation, examples, skills and connector configuration explicitly listed in [LICENSE-SCOPE.md](LICENSE-SCOPE.md) are available under the [MIT License](LICENSE). Retain the license and copyright notice when reusing those files. The manifest's `license` field refers to this public connector package.
 
 Ads Uploader's hosted service, application, backend, MCP server implementation, API and CLI implementation, and separately distributed npm packages are outside this license. Service use remains subject to your subscription, permissions and [Terms of Service](https://adsuploader.com/terms-of-service).
 
 The `assets/` directory, logos, brand artwork and trademarks are excluded. No right to imply affiliation or endorsement is granted.
+
+The MIT licence covers only the files listed in LICENSE-SCOPE.md. Logos, brand artwork and the Ads Uploader service are excluded.
