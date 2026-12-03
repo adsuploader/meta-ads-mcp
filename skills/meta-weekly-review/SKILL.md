@@ -121,4 +121,4 @@ Keep the original recommendation distinct from edits a reviewer made before appr
 At the next review, compare the outcome with the recorded reason and expected effect.
 Carry unresolved questions forward with an owner rather than repeating the same suggestion.
 
-Ads Uploader's agent can read results, queue these proposals in the Agent Inbox and retain the notes in History.
+With Ads Uploader, your agent can read results, queue these proposals in the Agent Inbox and retain the notes in History.

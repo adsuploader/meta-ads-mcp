@@ -117,4 +117,4 @@ Explain whether the evidence supports advancing, stopping or collecting more dat
 Propose the next creative iteration as a new hypothesis, not a silent edit to the running test.
 Get authorization for any live budget or delivery changes outside the agreed test plan.
 
-Ads Uploader's agent can bulk launch the planned cells, read their results and queue follow-up changes for approval.
+With Ads Uploader, your agent can bulk launch the planned cells, read their results and queue follow-up changes for approval.

@@ -112,4 +112,4 @@ Attach the final preview and list the person responsible for each unresolved ite
 Recheck material changes after sign-off; approval of an earlier plan does not cover a different one.
 Launch only within the approved scope, then inspect created IDs, statuses and partial failures.
 
-Ads Uploader's agent can preview bulk launches and save a build or Agent Inbox proposal for review.
+With Ads Uploader, your agent can preview bulk launches and save a build or Agent Inbox proposal for review.

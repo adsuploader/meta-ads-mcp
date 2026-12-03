@@ -119,4 +119,4 @@ Read the objects again after a rename and update the mapping sheet.
 - Are abbreviations consistent, names readable and ambiguous duplicates explained?
 - Did naming stay separate from budget, targeting and delivery changes?
 
-Ads Uploader's agent can apply this convention while bulk launching and saving builds for web review.
+With Ads Uploader, your agent can apply this convention while bulk launching and saving builds for web review.
