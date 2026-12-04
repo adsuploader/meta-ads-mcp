@@ -8,7 +8,7 @@ When you connect and authorize the Ads Uploader MCP server, the agent acts on yo
 
 - Read your ad accounts, campaigns, ad sets, ads, Pages, and presets.
 - Upload media you provide (from public URLs, a Google Drive folder, or local files via the stdio package).
-- Create and duplicate ads — created **paused** by default.
+- Create and duplicate ads, created **paused** by default.
 
 ## Authentication
 
