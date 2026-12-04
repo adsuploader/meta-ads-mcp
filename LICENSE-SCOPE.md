@@ -6,7 +6,7 @@ connector-configuration files in the adsuploader/meta-ads-mcp repository,
 including code examples contained in these files:
 
 - README.md
-- SKILL.md
+- skills/ads-mcp/SKILL.md
 - PRIVACY.md
 - SECURITY.md
 - docs/connect-grok.md

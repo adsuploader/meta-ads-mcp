@@ -133,7 +133,7 @@ With **Approval**, launches, duplications and edit proposals wait in the Agent I
 | Review approvals and History | Read Inbox proposals and outcomes, launches and changes, including the agent's reasons and run notes |
 | Manage supporting data | Browse and save presets, manage upload batches, inspect jobs, cancel remaining job work, and send issue reports or feature requests |
 
-See [SKILL.md](SKILL.md) for the full tool reference, exact parameters, supported edit types, paging and availability requirements. Tool availability follows the account's access and permissions.
+See [skills/ads-mcp/SKILL.md](skills/ads-mcp/SKILL.md) for the full tool reference, exact parameters, supported edit types, paging and availability requirements. Tool availability follows the account's access and permissions.
 
 ## A complete workflow
 
