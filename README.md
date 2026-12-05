@@ -67,28 +67,9 @@ claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
 
 Use either the plugin connection or this direct connection to avoid duplicate tool listings.
 
-### Local stdio package
+### Launching from files on your computer
 
-Use the local package when your agent needs to upload files directly from disk. It requires Node.js 18 or later.
-
-```bash
-npm install -g @adsuploader/cli @adsuploader/mcp
-ads login
-```
-
-Configure your MCP host with:
-
-```json
-{
-  "mcpServers": {
-    "ads-uploader": {
-      "command": "ads-mcp"
-    }
-  }
-}
-```
-
-The local package reads the credentials saved by `ads login`. The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check either connection.
+The hosted connection can't read your disk. To launch ads from local files, use the [Ads Uploader CLI](https://adsuploader.com/docs/automation/cli) in your terminal, or upload in the Ads Uploader web app. The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check the connection.
 
 ### Grok
 

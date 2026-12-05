@@ -6,7 +6,7 @@ homepage: https://adsuploader.com
 
 ## Setup
 
-### Option A: Hosted server (recommended)
+### Connect
 
 Add this URL as a custom MCP connector in Claude.ai, ChatGPT, or Cursor, then complete the sign-in and consent screen in your browser:
 
@@ -20,29 +20,13 @@ In Claude Code, run:
 claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
 ```
 
-For hosts that only support stdio, see https://adsuploader.com/docs/automation/mcp for bridge options. Do not install bridge packages on the user's behalf.
-
 The hosted server authenticates through OAuth in your browser. No CLI login or token copying is needed. Ask the agent to list your ad accounts to check the connection.
 
 For automations and servers, the hosted MCP also accepts `Authorization: Bearer adk_...`. Create a key under **Account > MCP, CLI & API**; each key is for one person. Signing in with OAuth remains the normal way to connect AI apps like Claude or ChatGPT.
 
-### Option B: Local stdio package
+### Files on the user's computer
 
-Only if the user has already installed the Ads Uploader CLI and MCP package themselves (instructions: https://adsuploader.com/docs/automation/cli) and run `ads login`. Never install software on the user's behalf; if the package is missing, point the user to that page.
-
-Configure your MCP host with:
-
-```json
-{
-  "mcpServers": {
-    "ads-uploader": {
-      "command": "ads-mcp"
-    }
-  }
-}
-```
-
-The local server reads `~/.config/adsuploader/credentials.json` saved by `ads login`. It does not open a browser or run OAuth itself. Use local stdio when the agent needs to upload files from disk with `paths`.
+The hosted server cannot read the user's disk. To launch from local files, the user runs the Ads Uploader CLI themselves (https://adsuploader.com/docs/automation/cli), or uploads through the web app. Never install software on the user's behalf and never add another MCP server.
 
 ## Workflow
 
@@ -492,7 +476,7 @@ Launch a saved build headlessly with `ads_create({ buildId })` when its spec is 
 
 `ads_upload({ accountId, ... })` accepts one media source per call:
 
-- `paths` (array of strings) - local files or directories, resolved from `cwd` (or the server's working directory). Local stdio server only; not available on the remote/hosted server.
+- `paths` (array of strings) - local files or directories, resolved from `cwd` (or the server's working directory). Only through the Ads Uploader CLI on the user's computer; not available on the hosted server.
 - `files` (array, up to 50) - each item is one of:
   - `{ "url": "https://..." }` - public HTTPS URL or Google Drive file link (detected automatically). The filename comes from the source; do not send `name` with a URL. Returns a background `jobId`.
   - Public Dropbox file links and Frame.io file links are also detected automatically. Keep the full Dropbox URL, including sharing-key query parameters. A Drive, Dropbox or Frame.io folder or share link in `files[].url` must be the only entry; prefer the folder fields below.
@@ -572,7 +556,7 @@ These exist in the `ads` CLI but have no MCP equivalent, so do not send them to 
 - `--json` output formatting and other CLI flag ergonomics. The MCP tools always return structured JSON; configuration is passed as JSON fields, not flags.
 - Default-account config (`ads account`). MCP account-scoped tools require an explicit `accountId` except where a `buildId` supplies it or `ads_query_insights` uses `accountIds`; `ads_list_insight_fields` accepts optional account scope for custom conversions.
 - `creativeEnhancements` string/array shorthand (`"all"`, `"none"`, `"metaDefaults"`, `["feature1"]`). Via MCP, use the object form shown above.
-- Local `paths` uploads work on the local stdio server but not on the remote/hosted MCP server; hosted callers use `files[].url` or `driveFolderUrl` instead.
+- Local `paths` uploads only work through the Ads Uploader CLI, not the hosted MCP server; hosted callers use `files[].url` or `driveFolderUrl` instead.
 - Hosted Dropbox imports also accept `dropboxFolderUrl`. Password-protected links and links with downloads disabled cannot be imported; use `ads upload:dropbox <folderUrl>` for the CLI equivalent.
 - Frame.io: hosted callers can send `frameioFolderUrl` or Frame.io file links without transferring bytes through the conversation. Connect Frame.io in the web uploader first; source-account membership is required. Use `ads upload:frameio <folderUrl>` for the CLI equivalent.
 
@@ -609,7 +593,7 @@ Money uses the account's major currency units with raw minor strings alongside. 
 
 ## Access and Capacity
 
-Account-wide reads, insights (including the field catalog), edits, copies and history are included in the 7-day trial and on every paid plan with CLI/MCP access. Hosted MCP hides the new tools for users without access; local stdio does so when `/v1/me` returns `betaFeatures: false`. An unavailable or older identity response preserves local discovery, with access enforced by the server. Existing tools and parent-scoped campaign, ad set and ad reads remain available. Banned or CLI-blocked accounts are refused. Denials return HTTP 403 with code `BETA_FEATURE` and the message "This feature isn't turned on for your account. Nothing changed." The CLI prints that message plainly; `--json` returns an error with the code and exits nonzero.
+Account-wide reads, insights (including the field catalog), edits, copies and history are included in the 7-day trial and on every paid plan with CLI/MCP access. Hosted MCP hides the new tools for users without access; the local package does so when `/v1/me` returns `betaFeatures: false`. An unavailable or older identity response preserves local discovery, with access enforced by the server. Existing tools and parent-scoped campaign, ad set and ad reads remain available. Banned or CLI-blocked accounts are refused. Denials return HTTP 403 with code `BETA_FEATURE` and the message "This feature isn't turned on for your account. Nothing changed." The CLI prints that message plainly; `--json` returns an error with the code and exits nonzero.
 
 The MCP, CLI and API are included in the 7-day trial and every paid plan. When a trial or plan ends, agent access stops until you subscribe; your connections are kept. OAuth connections, API keys and CLI logins are not revoked and work again as soon as a plan is active. Until then every tool, reads and previews included, returns a `SUBSCRIPTION_REQUIRED` tool error (HTTP 402); only `ads_whoami` still answers, and a connection can still sign itself out. The message is "Your Ads Uploader trial has ended. Subscribe to use the MCP, CLI and API: <link>" or "Your Ads Uploader subscription has ended. Resubscribe to use the MCP, CLI and API: <link>"; `structuredContent.error` carries `reason` (`trial_ended` or `subscription_ended`) and `subscribeLink`. Show the user the message and the link, and do not retry. The hosted server's instructions say up front when an account's access has ended. `ads_whoami` and `/v1/me` return `access: { level, plan, trialEndsAt, trialDaysLeft, summary, subscribeLink }`: `level` is `full` or `ended`, `plan` is `paid`, `trial`, `trial_ended` or `subscription_ended`, and once access has ended `summary` is the message above. A failed payment, an expired team plan, access turned off for the account and banned accounts are still refused with HTTP 403.
 

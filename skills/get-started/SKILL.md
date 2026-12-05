@@ -13,7 +13,6 @@ Everything in this skill is read-only. Nothing here changes an ad.
 1. Call `ads_whoami`. It returns the signed-in Ads Uploader user and the API host.
 2. If the Ads Uploader tools are missing, tell the user how to connect:
    - Claude Code with this plugin: run `/mcp`, choose **ads-uploader** and finish the browser sign-in.
-   - Claude Code without the plugin: `claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp`.
    - Claude.ai, ChatGPT or Cursor: add a custom connector with `https://adsuploader.com/api/mcp`, then sign in and approve.
    - Uploading files straight from the user's computer needs the Ads Uploader CLI, which the user installs themselves (https://adsuploader.com/docs/automation/cli). Never install software on the user's behalf.
 3. Read errors plainly:

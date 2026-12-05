@@ -16,7 +16,7 @@ Size pairs such as `_4x5` and `_9x16` are matched into one ad, and each size goe
 | Dropbox folder | `dropboxFolderUrl` | Public link, copied in full including `rlkey`. No password, downloads on. No Dropbox connection needed |
 | Frame.io share, project or folder | `frameioFolderUrl` | Frame.io connected in the web uploader or at **Account > Integrations**, and the user belongs to that Frame.io account |
 | Single files from any of these, or any public HTTPS host | `files: [{ "url": "..." }]` | Up to 50 per call. Do not send `name` with a URL |
-| Files on the user's disk | `paths` | Local stdio package only, not the hosted connector |
+| Files on the user's computer | Not through this connector | The user runs the Ads Uploader CLI themselves (https://adsuploader.com/docs/automation/cli) or uploads in the web app |
 
 - A folder field goes on its own. Do not mix it with `files`, `paths` or another folder field.
 - A folder can hold up to 5,000 files and 64 GB, including subfolders.

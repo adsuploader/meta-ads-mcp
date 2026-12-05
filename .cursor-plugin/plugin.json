@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ads-uploader",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Your whole Meta ads workflow, inside your AI agent. Works alone or with the Ads Uploader web app: launch ads copying a winning ad's settings from your computer, Drive, Dropbox or Frame.io, duplicate keeping engagement, approve in your Agent Inbox.",
   "author": {
     "name": "Pingzu Digital LLC",
