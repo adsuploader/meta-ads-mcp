@@ -8,7 +8,7 @@ Launch new Meta ads that copy the settings of an ad you already run, straight fr
 
 **Needs an Ads Uploader account and a connected Meta account with the permissions for the work you request. The 7-day free trial (no card) includes full MCP, CLI and API access.**
 
-[See the workflow](https://adsuploader.com/mcp-meta-ads) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
+[See the workflow](https://adsuploader.com/meta-ads-mcp) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
 
 ## Install
 
@@ -194,7 +194,7 @@ This repository contains public documentation, skills and connector configuratio
 
 ## Learn more
 
-- [MCP workflow](https://adsuploader.com/mcp-meta-ads)
+- [MCP workflow](https://adsuploader.com/meta-ads-mcp)
 - [MCP setup and documentation](https://adsuploader.com/docs/automation/mcp)
 - [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits)
 - [Insights](https://adsuploader.com/docs/automation/insights)
