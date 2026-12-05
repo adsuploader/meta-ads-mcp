@@ -20,11 +20,7 @@ In Claude Code, run:
 claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
 ```
 
-For hosts that only support stdio, bridge to the hosted server with:
-
-```bash
-npx mcp-remote https://adsuploader.com/api/mcp
-```
+For hosts that only support stdio, see https://adsuploader.com/docs/automation/mcp for bridge options. Do not install bridge packages on the user's behalf.
 
 The hosted server authenticates through OAuth in your browser. No CLI login or token copying is needed. Ask the agent to list your ad accounts to check the connection.
 
@@ -32,12 +28,7 @@ For automations and servers, the hosted MCP also accepts `Authorization: Bearer 
 
 ### Option B: Local stdio package
 
-Requires Node.js 18 or later. Install both packages and authenticate once in your terminal:
-
-```bash
-npm install -g @adsuploader/cli @adsuploader/mcp
-ads login
-```
+Only if the user has already installed the Ads Uploader CLI and MCP package themselves (instructions: https://adsuploader.com/docs/automation/cli) and run `ads login`. Never install software on the user's behalf; if the package is missing, point the user to that page.
 
 Configure your MCP host with:
 
@@ -91,7 +82,7 @@ The local server reads `~/.config/adsuploader/credentials.json` saved by `ads lo
 | `ads_discard_launch` | Discard a launch waiting in the Agent Inbox; the build stays | `accountId`, `buildId` |
 | `ads_list_uploads` | List recent media upload batches | `accountId`, `limit`, `offset` |
 | `ads_get_upload` | Get a batch, or poll an ingest job | `batchId` (or its alias `uploadId`) or `jobId`, `compact` |
-| `ads_upload` | Upload media (paths / URLs / Drive / Dropbox / Frame.io / base64 / presigned) | `accountId`, `paths`, `files`, `driveFolderUrl`, `dropboxFolderUrl`, `frameioFolderUrl`, `presigned`, `script`, `inlineScript`, `batchId`, `cwd` |
+| `ads_upload` | Upload media (paths / URLs / Drive / Dropbox / Frame.io / base64 / presigned) | `accountId`, `paths`, `files`, `driveFolderUrl`, `dropboxFolderUrl`, `frameioFolderUrl`, `presigned`, `batchId`, `cwd` |
 | `ads_upload_refresh_urls` | Refresh expired upload links in the same batch | `accountId`, `batchId`, `files` (optional multipart `partNumbers`) |
 | `ads_upload_finalize` | Finalize a presigned upload batch | `accountId`, `batchId`, `files`, `thumbnailMap` |
 | `ads_preview` | Dry-run with `lifetimeBudget` when applicable and an always-present `warnings` array | same body as `ads_create` |
@@ -513,10 +504,8 @@ Launch a saved build headlessly with `ads_create({ buildId })` when its spec is 
 - `frameioFolderUrl` (string) - Frame.io share, project or folder link, including subfolders (up to 5,000 files, 64 GB). Mutually exclusive with every other source mode. Requires Frame.io connected in the web uploader and membership in the source account. Returns a background `jobId`.
 - `batchId` (string) - group this upload with an earlier batch.
 - `presigned` (boolean) - request PUT URLs (large files may come back as multipart parts). Do not mix URL and base64 media in one call; submit separate batches.
-- `script` (boolean) - with `presigned:true`, return a short-lived `scriptUrl` and `expiresAt`; recommended for agents with a shell. Run `curl -fsS -o upload.sh '<scriptUrl>' && sh upload.sh <folder>`. It requires curl, dd, and standard POSIX file utilities (wc, mkdir, rm), verifies local sizes, retries transfers, and runs up to four transfers at once. URLs live in the script; `uploads` retains only finalize and refresh metadata.
-- `inlineScript` (boolean) - requires `script:true`; returns `uploadScript` inline when a client cannot fetch downloads. Storage failures also fall back to inline, with a short `scriptDelivery` explanation.
 
-The script prints `OK <name>`, `EXPIRED <name> [parts...]`, or `FAILED <name> <http code>` per file and exits nonzero if any file is not OK. If a PUT returns 403 / its link expired, call `ads_upload_refresh_urls({ accountId, batchId, files })` for only those files or parts; do not re-upload files that already succeeded. If `ads_upload_refresh_urls` is not in your tool list, re-run `ads_upload` with `presigned=true` for only the failed files and the same `batchId`, then finalize the whole batch; already-uploaded files keep their `fileKey`s. A 403 can also mean the bytes sent differ from the signed size; the file size must match the signed size exactly (upload the real file, not a symlink or a re-encoded copy). Each refresh file needs `name`, `size`, and `contentType`. Multipart files also need the original `fileKey`, `uploadId`, and `partSize`; supply `partNumbers` to refresh only the expired parts, or omit it for all parts. Re-run only the refreshed transfers. Single-PUT refreshes may change `fileKey`; use the new key for finalization and update any thumbnail mapping that references it.
+With `presigned:true`, PUT each file's bytes to its returned URL with the user's own HTTP client (for example `curl -T <file> '<url>'`), part by part for multipart files. Never download or run a script to do this. If a PUT returns 403 or its link expired, call `ads_upload_refresh_urls({ accountId, batchId, files })` for only those files or parts; do not re-upload files that already succeeded.
 
 `ads_upload_finalize({ accountId, batchId, files, thumbnailMap? })` completes a presigned batch after the client has PUT each file, preserving `name`/`type`/`size`/`contentType`/`fileKey` (and `uploadId` for multipart) from the latest returned metadata. Signed URLs are optional for finalization. `thumbnailMap` optionally maps video keys to thumbnail keys.
 

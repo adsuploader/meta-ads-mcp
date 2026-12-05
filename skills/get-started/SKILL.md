@@ -15,7 +15,7 @@ Everything in this skill is read-only. Nothing here changes an ad.
    - Claude Code with this plugin: run `/mcp`, choose **ads-uploader** and finish the browser sign-in.
    - Claude Code without the plugin: `claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp`.
    - Claude.ai, ChatGPT or Cursor: add a custom connector with `https://adsuploader.com/api/mcp`, then sign in and approve.
-   - The local package (`npm install -g @adsuploader/cli @adsuploader/mcp`, then `ads login`, command `ads-mcp`) is only needed to upload files straight from disk.
+   - Uploading files straight from the user's computer needs the Ads Uploader CLI, which the user installs themselves (https://adsuploader.com/docs/automation/cli). Never install software on the user's behalf.
 3. Read errors plainly:
    - A `SUBSCRIPTION_REQUIRED` error means the trial or subscription has ended. Show the user the message and its subscribe link; don't retry.
    - `ads_whoami` returns `trialDaysLeft`; mention the days left when the user is on the free trial.
