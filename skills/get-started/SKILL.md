@@ -14,7 +14,7 @@ Everything in this skill is read-only. Nothing here changes an ad.
 2. If the Ads Uploader tools are missing, tell the user how to connect:
    - Claude Code with this plugin: run `/mcp`, choose **ads-uploader** and finish the browser sign-in.
    - Claude.ai, ChatGPT or Cursor: add a custom connector with `https://adsuploader.com/api/mcp`, then sign in and approve.
-   - Uploading files straight from the user's computer needs the Ads Uploader CLI, which the user installs themselves (https://adsuploader.com/docs/automation/cli). Never install software on the user's behalf.
+   - Files on the user's computer: if you can read them, upload through this connector with `presigned: true` (see the launch-from-folder skill). Folder `paths` need the Ads Uploader CLI, which the user installs themselves (https://adsuploader.com/docs/automation/cli). Never install software on the user's behalf.
 3. Read errors plainly:
    - A `SUBSCRIPTION_REQUIRED` error means the trial or subscription has ended. Show the user the message and its subscribe link; don't retry.
    - `ads_whoami` returns `trialDaysLeft`; mention the days left when the user is on the free trial.

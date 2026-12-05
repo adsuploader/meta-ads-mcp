@@ -26,7 +26,7 @@ For automations and servers, the hosted MCP also accepts `Authorization: Bearer 
 
 ### Files on the user's computer
 
-The hosted server cannot read the user's disk. To launch from local files, the user runs the Ads Uploader CLI themselves (https://adsuploader.com/docs/automation/cli), or uploads through the web app. Never install software on the user's behalf and never add another MCP server.
+The hosted server launches ads from local files too. If you can read the user's files and make HTTP requests (Claude Code, Codex, Grok Build and other terminal agents), call `ads_upload` with `presigned: true` and each file's `name`, `contentType` and `size`, PUT each file's bytes to its returned URL with `curl -T <file> '<url>'` (part by part for multipart files), then call `ads_upload_finalize`. In chat apps without file access, send a couple of small images inline as base64, or use Google Drive, Dropbox or Frame.io links. The `paths` option (point at a folder) only works in the Ads Uploader CLI (https://adsuploader.com/docs/automation/cli). Never install software on the user's behalf and never add another MCP server.
 
 ## Workflow
 
@@ -476,7 +476,7 @@ Launch a saved build headlessly with `ads_create({ buildId })` when its spec is 
 
 `ads_upload({ accountId, ... })` accepts one media source per call:
 
-- `paths` (array of strings) - local files or directories, resolved from `cwd` (or the server's working directory). Only through the Ads Uploader CLI on the user's computer; not available on the hosted server.
+- `paths` (array of strings) - local files or directories, resolved from `cwd` (or the server's working directory). Only in the Ads Uploader CLI; on the hosted server, upload local files with `presigned: true` instead.
 - `files` (array, up to 50) - each item is one of:
   - `{ "url": "https://..." }` - public HTTPS URL or Google Drive file link (detected automatically). The filename comes from the source; do not send `name` with a URL. Returns a background `jobId`.
   - Public Dropbox file links and Frame.io file links are also detected automatically. Keep the full Dropbox URL, including sharing-key query parameters. A Drive, Dropbox or Frame.io folder or share link in `files[].url` must be the only entry; prefer the folder fields below.
@@ -556,7 +556,7 @@ These exist in the `ads` CLI but have no MCP equivalent, so do not send them to 
 - `--json` output formatting and other CLI flag ergonomics. The MCP tools always return structured JSON; configuration is passed as JSON fields, not flags.
 - Default-account config (`ads account`). MCP account-scoped tools require an explicit `accountId` except where a `buildId` supplies it or `ads_query_insights` uses `accountIds`; `ads_list_insight_fields` accepts optional account scope for custom conversions.
 - `creativeEnhancements` string/array shorthand (`"all"`, `"none"`, `"metaDefaults"`, `["feature1"]`). Via MCP, use the object form shown above.
-- Local `paths` uploads only work through the Ads Uploader CLI, not the hosted MCP server; hosted callers use `files[].url` or `driveFolderUrl` instead.
+- Local `paths` uploads only work in the Ads Uploader CLI; on the hosted MCP server, local files go up with `presigned: true`, and hosted callers use `files[].url` or `driveFolderUrl` instead.
 - Hosted Dropbox imports also accept `dropboxFolderUrl`. Password-protected links and links with downloads disabled cannot be imported; use `ads upload:dropbox <folderUrl>` for the CLI equivalent.
 - Frame.io: hosted callers can send `frameioFolderUrl` or Frame.io file links without transferring bytes through the conversation. Connect Frame.io in the web uploader first; source-account membership is required. Use `ads upload:frameio <folderUrl>` for the CLI equivalent.
 

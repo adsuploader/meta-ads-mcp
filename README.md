@@ -69,7 +69,7 @@ Use either the plugin connection or this direct connection to avoid duplicate to
 
 ### Launching from files on your computer
 
-The hosted connection can't read your disk. To launch ads from local files, use the [Ads Uploader CLI](https://adsuploader.com/docs/automation/cli) in your terminal, or upload in the Ads Uploader web app. The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check the connection.
+Agents that can read your files (Claude Code, Codex, Grok Build) launch ads from files on your computer through the hosted connection: they request upload links and send each file up. Chat apps without file access can use Google Drive, Dropbox or Frame.io links instead. If you'd rather point at a folder from your terminal, use the [Ads Uploader CLI](https://adsuploader.com/docs/automation/cli). The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check the connection.
 
 ### Grok
 
