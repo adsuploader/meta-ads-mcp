@@ -20,6 +20,7 @@ including code examples contained in these files:
 - gemini-extension.json
 - GEMINI.md
 - skills/
+- commands/
 
 These files describe and configure access to Ads Uploader. They do not contain
 the Ads Uploader product's implementation.

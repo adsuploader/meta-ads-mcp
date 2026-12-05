@@ -1,7 +1,7 @@
 {
   "name": "ads-uploader",
-  "version": "1.1.1",
-  "description": "The deepest Meta Ads connector for AI agents, built into the Ads Uploader web app. Run Meta ads end to end or approve each change in your Agent Inbox: read results, edit live campaigns with undo, bulk launch from Google Drive, Dropbox or Frame.io.",
+  "version": "1.2.0",
+  "description": "The deepest Meta Ads connector for AI agents. Works on its own or with the Ads Uploader web app: launch ads copying a winning ad's settings from Google Drive, Dropbox or Frame.io, duplicate keeping engagement, and approve changes in your Agent Inbox.",
   "mcpServers": {
     "ads-uploader": {
       "httpUrl": "https://adsuploader.com/api/mcp"

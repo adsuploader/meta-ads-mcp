@@ -4,7 +4,7 @@
 
 <h1 align="center">Ads Uploader: Meta Ads MCP</h1>
 
-Read results, edit live campaigns with preview and reversible undo, and bulk launch Meta ads from images, videos or Google Drive. Duplicate campaigns, ad sets and ads, set Agent Inbox approvals per ad account, open agent-created builds in the Ads Uploader web app, and review History with the agent's notes.
+Launch new Meta ads that copy the settings of an ad you already run, straight from a Google Drive, Dropbox or Frame.io folder. Build carousels and Multi Media ads, run partnership ads, duplicate ads by post ID while keeping their likes, comments and shares, and edit live campaigns with preview and undo. Every change your agent proposes carries a note explaining why, which you read, edit and approve in your Agent Inbox. It works on its own end to end, or alongside the Ads Uploader web app, where agent-created builds open for you to check and finish and History shows changes from both.
 
 **Requires a paid Ads Uploader plan and a connected Meta account with the permissions for the work you request. MCP access is not included in trials.**
 
@@ -12,7 +12,7 @@ Read results, edit live campaigns with preview and reversible undo, and bulk lau
 
 ## Install
 
-This bundle includes the hosted MCP connection and four reusable Meta ads skills. The hosted server uses streamable HTTP and OAuth sign-in in your browser.
+This bundle includes the hosted MCP connection, ten task skills, the full tool reference skill and five slash commands. The hosted server uses streamable HTTP and OAuth sign-in in your browser.
 
 ### Claude Code plugin
 
@@ -23,7 +23,7 @@ Run these commands inside Claude Code:
 /plugin install ads-uploader@ads-uploader
 ```
 
-The plugin loads the server from the root `.mcp.json` and the four guides from `skills/`. Open `/mcp` and complete Ads Uploader sign-in when authentication is requested.
+The plugin loads the server from the root `.mcp.json`, the skills from `skills/` and the slash commands from `commands/`. Open `/mcp` and complete Ads Uploader sign-in when authentication is requested.
 
 ### Claude.ai, ChatGPT or Cursor custom connector
 
@@ -47,7 +47,7 @@ For Cursor, you can also add this to `~/.cursor/mcp.json` or a project `.cursor/
 }
 ```
 
-The bundle includes `.cursor-plugin/plugin.json`, plus the root Agent Plugins `plugin.json` and `mcp.json` for compatible plugin hosts and directories. Adding only the connector URL connects the tools; it does not install the four local skills.
+The bundle includes `.cursor-plugin/plugin.json`, plus the root Agent Plugins `plugin.json` and `mcp.json` for compatible plugin hosts and directories. Adding only the connector URL connects the tools; it does not install the local skills or commands.
 
 ### Gemini CLI extension
 
@@ -96,14 +96,33 @@ See [Connect Ads Uploader to Grok](docs/connect-grok.md) for the custom connecto
 
 ## Included skills
 
-Each skill is a standalone guide with YAML metadata for skill directories and compatible agents. You can use its checklist without an Ads Uploader connection, or copy the skill folder into your host's supported skills location.
+Each skill is a step-by-step guide with YAML metadata for skill directories and compatible agents. Each one names the exact tools and parameters to use, the checks to run and what to tell you. You can copy a skill folder into your host's supported skills location.
 
 | Skill | When to use it |
 | --- | --- |
-| [meta-ads-naming](skills/meta-ads-naming/SKILL.md) | Set campaign, ad set and ad names that stay readable in bulk launches and reports |
-| [meta-creative-testing](skills/meta-creative-testing/SKILL.md) | Plan a creative test with one variable, a budget, a review window and clear decision criteria |
-| [meta-prelaunch-qa](skills/meta-prelaunch-qa/SKILL.md) | Check destinations, tracking, media, identity, budget, schedule and status before launch |
-| [meta-weekly-review](skills/meta-weekly-review/SKILL.md) | Review results and propose pause, scale or refresh decisions with reasons and approval steps |
+| [get-started](skills/get-started/SKILL.md) | Connect, check the signed-in user, choose an ad account, read its agent permissions and pick a first task |
+| [launch-like-my-best-ad](skills/launch-like-my-best-ad/SKILL.md) | Find your best ad from results, then launch new media with its settings (`copyFromAd`). Includes naming, prelaunch QA and creative testing references |
+| [launch-from-folder](skills/launch-from-folder/SKILL.md) | Import a Google Drive, Dropbox or Frame.io folder or media links, pair sizes such as 4x5 and 9x16, and launch |
+| [carousel-ads](skills/carousel-ads/SKILL.md) | Build carousels with per-card headlines, descriptions and links, including size-pair cards, and edit live card text |
+| [multi-media-ads](skills/multi-media-ads/SKILL.md) | Put 2 to 10 images or videos in one ad: Multi Media with text per asset, or flexible with shared text |
+| [duplicate-keep-engagement](skills/duplicate-keep-engagement/SKILL.md) | Duplicate ads by post ID so the copies keep their likes, comments and shares |
+| [partnership-ads](skills/partnership-ads/SKILL.md) | Run partnership ads with your own media and a partner identity, or from a creator's Instagram post |
+| [edit-live-campaigns](skills/edit-live-campaigns/SKILL.md) | Preview, apply and undo changes to budgets, bids, status, schedules, targeting, ad set settings and ad text |
+| [agent-inbox-approvals](skills/agent-inbox-approvals/SKILL.md) | Write the note behind every proposed change, check what is waiting, read outcomes, cancel or discard |
+| [weekly-review](skills/weekly-review/SKILL.md) | Review the week's results and queue pause, scale or refresh proposals for approval, each with a note |
+| [ads-mcp](skills/ads-mcp/SKILL.md) | Full tool reference: every tool, parameter, limit and error |
+
+## Slash commands
+
+In Claude Code the plugin adds these commands, namespaced as `/ads-uploader:<name>`:
+
+| Command | What it does |
+| --- | --- |
+| [launch-like-winner](commands/launch-like-winner.md) | Launch new media copying your best ad's settings |
+| [launch-from-folder](commands/launch-from-folder.md) | Import a Drive, Dropbox or Frame.io folder or links and launch it |
+| [duplicate-post](commands/duplicate-post.md) | Duplicate ads by post ID, keeping engagement |
+| [weekly-review](commands/weekly-review.md) | Review last week and queue proposals with notes |
+| [inbox](commands/inbox.md) | Show what is waiting in your Agent Inbox and recent agent activity |
 
 ## Agent permissions and the Agent Inbox
 
@@ -126,11 +145,11 @@ With **Approval**, launches, duplications and edit proposals wait in the Agent I
 | Browse accounts and settings | List accounts, campaigns, ad sets, ads and Pages; inspect an ad's creative, post links and rejection reasons |
 | Edit live campaigns | Use `ads_edit_preview` for budgets, bids, status, targeting, ad set settings and supported creative text and link edits; apply a direct plan with `ads_edit_apply` |
 | Undo reversible edits | `ads_edit_undo` prepares a restoration preview; review and apply it through the usual edit flow. Archive and delete cannot be undone |
-| Launch in bulk | Upload images and videos from public HTTPS URLs, a public Google Drive folder or local files through stdio; copy an existing ad's settings and create new ads across campaigns and ad sets |
+| Launch in bulk | Import images and videos from Google Drive, Dropbox or Frame.io folders, public HTTPS links, or local files through stdio; pair sizes such as 4x5 and 9x16 by file name; copy an existing ad's settings and create new ads across campaigns and ad sets |
 | Use supported formats | Single image and video, carousels, flexible ads, Multi Media ads, partnership ads and Product Showcase, subject to the selected source and Meta permissions |
 | Review builds in the web app | Save, read, update or fork builds with `ads_save_build`, `ads_get_build`, `ads_update_build` and `ads_fork_build`; open the returned link in the Ads Uploader uploader |
-| Duplicate | Preview and copy campaigns, ad sets or ads with `ads_duplicate_preview` and `ads_duplicate`. Post ID duplication can preserve the source post's engagement when requested |
-| Review approvals and History | Read Inbox proposals and outcomes, launches and changes, including the agent's reasons and run notes |
+| Duplicate | Preview and copy campaigns, ad sets or ads with `ads_duplicate_preview` and `ads_duplicate`. Duplicate by post ID with `ads_duplicate_by_post_preview` and `ads_duplicate_by_post` to keep the source post's likes, comments and shares |
+| Review approvals and History | Every proposed launch, copy and edit carries the agent's note (`reason`), shown in the Agent Inbox Notes column where you can edit it, and kept in History. Read proposals and outcomes with `ads_list_edit_reviews`, `ads_get_edit_review` and `ads_list_inbox_history` |
 | Manage supporting data | Browse and save presets, manage upload batches, inspect jobs, cancel remaining job work, and send issue reports or feature requests |
 
 See [skills/ads-mcp/SKILL.md](skills/ads-mcp/SKILL.md) for the full tool reference, exact parameters, supported edit types, paging and availability requirements. Tool availability follows the account's access and permissions.
@@ -155,13 +174,15 @@ Facebook post imports for this partnership flow, mixed post and upload batches, 
 
 ## Example prompts
 
-- "Review last week's spend, purchases, cost per purchase and ROAS. Compare the previous week and propose changes with reasons."
-- "Preview a budget change for these ad sets and show me the current and proposed values before applying it."
-- "Upload this Google Drive folder, copy settings from this ad, and prepare a paused launch with a headline for each creative."
-- "Save the agent's campaign build and give me the web app link so I can finish reviewing it."
-- "Queue these campaign edits in the Agent Inbox for this account and include my weekly review notes."
-- "Preview a copy of this campaign with a new name and budget, keeping the copy paused."
-- "Show me what this agent changed last week, the reasons it gave and the approval outcomes."
+- "Find my best ad from the last 30 days and launch the videos in this Google Drive folder with the same settings, paused."
+- "Import this Frame.io share, pair the 4x5 and 9x16 versions, and queue the launch in my Agent Inbox."
+- "Build a carousel from these five product images with a headline and link on each card."
+- "Put these four videos into one Multi Media ad with a different headline for each."
+- "Duplicate my top ad into the scaling campaign as a new ad set and keep its likes and comments."
+- "Run this creator's Instagram post as a partnership ad with our brand Page."
+- "Review last week's spend, purchases, cost per purchase and ROAS, and queue the changes you recommend with a note for each."
+- "What's waiting in my Agent Inbox, and what did you change last week and why?"
+- "Undo yesterday's budget change on the prospecting ad set."
 
 ## Privacy and security
 
