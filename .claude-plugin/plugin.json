@@ -7,7 +7,7 @@
     "email": "support@adsuploader.com",
     "url": "https://adsuploader.com"
   },
-  "homepage": "https://adsuploader.com/docs/automation/mcp",
+  "homepage": "https://adsuploader.com/mcp-meta-ads",
   "repository": "https://github.com/adsuploader/meta-ads-mcp",
   "license": "MIT",
   "keywords": [
@@ -22,5 +22,8 @@
     "skills",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://adsuploader.com/privacy-policy"
+  "privacyPolicyUrl": "https://adsuploader.com/privacy-policy",
+  "documentationUrl": "https://adsuploader.com/docs/automation/mcp",
+  "supportUrl": "https://adsuploader.com/docs/support/contact",
+  "termsOfServiceUrl": "https://adsuploader.com/terms-of-service"
 }
