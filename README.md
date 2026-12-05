@@ -114,14 +114,14 @@ Each skill is a step-by-step guide with YAML metadata for skill directories and 
 
 ## Slash commands
 
-In Claude Code the plugin adds these commands, namespaced as `/ads-uploader:<name>`:
+In Claude Code the plugin adds these commands, namespaced as `/ads-uploader:<name>`. Skills run the same way, so `launch-from-folder` and `weekly-review` are skills you can call directly:
 
 | Command | What it does |
 | --- | --- |
 | [launch-like-winner](commands/launch-like-winner.md) | Launch new media copying your best ad's settings |
-| [launch-from-folder](commands/launch-from-folder.md) | Import a Drive, Dropbox or Frame.io folder or links and launch it |
+| launch-from-folder (skill) | Import a Drive, Dropbox or Frame.io folder or links and launch it |
 | [duplicate-post](commands/duplicate-post.md) | Duplicate ads by post ID, keeping engagement |
-| [weekly-review](commands/weekly-review.md) | Review last week and queue proposals with notes |
+| weekly-review (skill) | Review last week and queue proposals with notes |
 | [inbox](commands/inbox.md) | Show what is waiting in your Agent Inbox and recent agent activity |
 
 ## Agent permissions and the Agent Inbox
