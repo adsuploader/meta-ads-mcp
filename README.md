@@ -126,7 +126,7 @@ With **Approval**, launches, duplications and edit proposals wait in the Agent I
 | Browse accounts and settings | List accounts, campaigns, ad sets, ads and Pages; inspect an ad's creative, post links and rejection reasons |
 | Edit live campaigns | Use `ads_edit_preview` for budgets, bids, status, targeting, ad set settings and supported creative text and link edits; apply a direct plan with `ads_edit_apply` |
 | Undo reversible edits | `ads_edit_undo` prepares a restoration preview; review and apply it through the usual edit flow. Archive and delete cannot be undone |
-| Launch in bulk | Import images and videos from Google Drive, Dropbox or Frame.io folders, public HTTPS links, or local files through stdio; pair sizes such as 4x5 and 9x16 by file name; copy an existing ad's settings and create new ads across campaigns and ad sets |
+| Launch in bulk | Import images and videos from Google Drive, Dropbox or Frame.io folders, public HTTPS links, or files on your computer; pair sizes such as 4x5 and 9x16 by file name; copy an existing ad's settings and create new ads across campaigns and ad sets |
 | Use supported formats | Single image and video, carousels, flexible ads, Multi Media ads, partnership ads and Product Showcase, subject to the selected source and Meta permissions |
 | Review builds in the web app | Save, read, update or fork builds with `ads_save_build`, `ads_get_build`, `ads_update_build` and `ads_fork_build`; open the returned link in the Ads Uploader uploader |
 | Duplicate | Preview and copy campaigns, ad sets or ads with `ads_duplicate_preview` and `ads_duplicate`. Duplicate by post ID with `ads_duplicate_by_post_preview` and `ads_duplicate_by_post` to keep the source post's likes, comments and shares |
@@ -167,7 +167,7 @@ Facebook post imports for this partnership flow, mixed post and upload batches, 
 
 ## Privacy and security
 
-The hosted connector authenticates with OAuth and PKCE. It does not ask you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize. The local stdio package uses credentials saved on your machine by `ads login`.
+The hosted connector authenticates with OAuth and PKCE. It does not ask you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize.
 
 Media you supply is staged and processed for your ad account. Disconnect or revoke the connection when you no longer want it to have access. Read [PRIVACY.md](PRIVACY.md) for data handling and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
