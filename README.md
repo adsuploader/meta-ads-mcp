@@ -6,7 +6,7 @@
 
 Launch new Meta ads that copy the settings of an ad you already run, straight from a Google Drive, Dropbox or Frame.io folder. Build carousels and Multi Media ads, run partnership ads, duplicate ads by post ID while keeping their likes, comments and shares, and edit live campaigns with preview and undo. Every change your agent proposes carries a note explaining why, which you read, edit and approve in your Agent Inbox. It works on its own end to end, or alongside the Ads Uploader web app, where agent-created builds open for you to check and finish and History shows changes from both.
 
-**Requires a paid Ads Uploader plan and a connected Meta account with the permissions for the work you request. MCP access is not included in trials.**
+**Needs an Ads Uploader account and a connected Meta account with the permissions for the work you request. The 7-day free trial (no card) includes full MCP, CLI and API access.**
 
 [See the workflow](https://adsuploader.com/mcp-meta-ads) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
 

@@ -17,8 +17,9 @@ Everything in this skill is read-only. Nothing here changes an ad.
    - Claude.ai, ChatGPT or Cursor: add a custom connector with `https://adsuploader.com/api/mcp`, then sign in and approve.
    - The local package (`npm install -g @adsuploader/cli @adsuploader/mcp`, then `ads login`, command `ads-mcp`) is only needed to upload files straight from disk.
 3. Read errors plainly:
-   - "MCP, CLI and API access isn't included in the free trial" means a paid plan is needed.
-   - "Facebook connection expired" means reconnect Facebook under **Account > Integrations** in the web app.
+   - A `SUBSCRIPTION_REQUIRED` error means the trial or subscription has ended. Show the user the message and its subscribe link; don't retry.
+   - `ads_whoami` returns `trialDaysLeft`; mention the days left when the user is on the free trial.
+   - "Facebook connection expired" means reconnect Facebook under **Account > Integrations** (Dashboard > Integrations) in the web app.
    - `Run 'ads login' in your terminal first.` comes from the local package only.
 
 ## 2. Pick the ad account
