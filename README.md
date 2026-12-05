@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/meta-ads-mcp.png" alt="Meta Ads MCP by Ads Uploader" width="100%">
+  <img src="https://raw.githubusercontent.com/adsuploader/meta-ads-mcp/a18e3f191fc1e4b96d92056ee2612cf63ff4535d/assets/meta-ads-mcp.png" alt="Meta Ads MCP by Ads Uploader" width="100%">
 </p>
 
 <h1 align="center">Ads Uploader: Meta Ads MCP</h1>
