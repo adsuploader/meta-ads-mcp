@@ -1,7 +1,7 @@
 {
   "name": "ads-uploader",
-  "version": "1.1.0",
-  "description": "Read results, preview and edit live Meta campaigns with undo, bulk launch images, videos and Google Drive media, duplicate ads, and review Agent Inbox approvals, saved builds and History with agent notes.",
+  "version": "1.1.1",
+  "description": "The deepest Meta Ads connector for AI agents: read any Insights metric, edit live campaigns with a preview first and undo after, bulk launch image, video and Google Drive ads, duplicate by Post ID, and approve agent changes in the Agent Inbox.",
   "author": {
     "name": "Pingzu Digital LLC",
     "email": "support@adsuploader.com",
@@ -21,5 +21,6 @@
     "agent-inbox",
     "skills",
     "mcp"
-  ]
+  ],
+  "privacyPolicyUrl": "https://adsuploader.com/privacy-policy"
 }
