@@ -1,6 +1,6 @@
 {
   "name": "ads-uploader",
-  "description": "Your whole Meta ads workflow, inside your AI agent: tools and skills for launching, duplicating, editing, reporting and approvals.",
+  "description": "Your Meta ads workflow inside your AI agent, by your rules: launching, duplicating, editing, reporting and Agent Inbox approvals.",
   "owner": {
     "name": "Pingzu Digital LLC",
     "email": "support@adsuploader.com"
@@ -9,8 +9,8 @@
     {
       "name": "ads-uploader",
       "source": "./",
-      "description": "Your whole Meta ads workflow, inside your AI agent. Works alone or with the Ads Uploader web app: launch ads copying a winning ad's settings from your computer, Drive, Dropbox or Frame.io, duplicate keeping engagement, approve in your Agent Inbox.",
-      "version": "1.2.4"
+      "description": "The deepest Meta Ads connector for AI agents, working on its own or with the Ads Uploader web app: launch ads from a winning ad's settings, import Drive, Dropbox or Frame.io folders, duplicate keeping engagement, approve in your Agent Inbox.",
+      "version": "1.2.5"
     }
   ]
 }
