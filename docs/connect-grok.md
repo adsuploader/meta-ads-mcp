@@ -1,34 +1,26 @@
 # Connect Ads Uploader to Grok
 
-Use Grok to prepare Facebook and Instagram ads, write creative variations, and edit saved builds you can review in Ads Uploader.
+There are two Grok routes, each with its own setup page:
 
-You need a paid Ads Uploader account with MCP access enabled and a connected Meta account with access to the ad accounts you want to use. MCP access is not included in trials.
+- **Grok Bot**, xAI's always-on agent, connects with an Ads Uploader API key: add Ads Uploader as a custom connector with the server URL below and your key as an `Authorization: Bearer adk_...` header. Steps: [adsuploader.com/meta-ads-mcp/grok-bot](https://adsuploader.com/meta-ads-mcp/grok-bot)
+- **Grok Build (formerly Cursor)** connects with the server URL and a browser sign-in. Steps: [adsuploader.com/meta-ads-mcp/grok-build](https://adsuploader.com/meta-ads-mcp/grok-build)
 
-## Connect
+```text
+https://adsuploader.com/api/mcp
+```
 
-1. Open [Grok Connectors](https://grok.com/connectors).
-2. Choose **New Connector**, then **Custom**.
-3. Enter `https://adsuploader.com/api/mcp` as the server URL.
-4. Follow the authentication prompt, sign in to Ads Uploader, and review the requested access before approving it.
-5. Ask Grok: **“Use Ads Uploader to show which account I connected and list my Meta ad accounts.”**
+You need an Ads Uploader account and a connected Meta account with access to the ad accounts you want to use. The 7-day free trial (no card) includes full MCP, CLI and API access.
 
-For Grok Business and Enterprise, your team admin may need to provision the connector first.
+## You set the rules
 
-## Try your first build
+Teach Grok your business, how you buy media and your SOPs. It decides within your rules, and Ads Uploader carries out its changes with no AI of its own. Per ad account, launches and edits can wait in your Agent Inbox until you approve them.
 
-> Use the settings from this existing ad to prepare three creative variations. Give each a different headline and primary text. Save the build and give me its Ads Uploader link so I can review it.
+## First things to ask
 
-For media imports, provide public HTTPS download URLs or a public Google Drive file or folder link. Upload local files through the Ads Uploader web app or CLI, then ask Grok to work with the resulting saved build.
+> List my Meta ad accounts with their spend over the last 7 days.
 
-Review the destination account, campaign, ad set, media, copy, and requested status before asking for ad creation. A saved build can be opened and edited in the web uploader.
+> Which ads should I scale and which should I pause in my prospecting campaign? Last 30 days.
 
-## Troubleshooting
-
-- **Access denied:** confirm that your Ads Uploader account has paid MCP access and CLI access has not been disabled.
-- **No ad accounts:** check the connected Meta account and its account permissions in Ads Uploader.
-- **Media cannot be imported:** check that the download URL or Drive link is publicly accessible, or upload through the web app.
-- **Connector unavailable in a team:** ask the Grok workspace admin to check connector provisioning.
-
-These steps follow [xAI's custom MCP connector documentation](https://docs.x.ai/grok/connectors), checked on September 22, 2026. The Ads Uploader connection has not yet been tested end to end in Grok.
+> Launch the videos in this Google Drive folder as new ads copying my best ad, paused. Preview first.
 
 For help, visit [Ads Uploader support](https://adsuploader.com/docs/support/contact).
