@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ads-uploader",
-  "version": "1.2.4",
-  "description": "Your whole Meta ads workflow, inside your AI agent. Works alone or with the Ads Uploader web app: launch ads copying a winning ad's settings from your computer, Drive, Dropbox or Frame.io, duplicate keeping engagement, approve in your Agent Inbox.",
+  "version": "1.2.5",
+  "description": "The deepest Meta Ads connector for AI agents, working on its own or with the Ads Uploader web app: launch ads from a winning ad's settings, import Drive, Dropbox or Frame.io folders, duplicate keeping engagement, approve in your Agent Inbox.",
   "author": {
     "name": "Pingzu Digital LLC",
     "email": "support@adsuploader.com",
     "url": "https://adsuploader.com"
   },
-  "homepage": "https://adsuploader.com/docs/automation/mcp",
+  "homepage": "https://adsuploader.com/meta-ads-mcp?utm_source=agent-plugins&utm_medium=listing",
   "repository": "https://github.com/adsuploader/meta-ads-mcp",
   "license": "MIT",
   "keywords": [

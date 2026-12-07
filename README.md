@@ -1,10 +1,14 @@
-<h1 align="center">Ads Uploader: Meta Ads MCP</h1>
+# Ads Uploader: Meta Ads MCP
 
-Launch new Meta ads that copy the settings of an ad you already run, straight from a Google Drive, Dropbox or Frame.io folder. Build carousels and Multi Media ads, run partnership ads, duplicate ads by post ID while keeping their likes, comments and shares, and edit live campaigns with preview and undo. Every change your agent proposes carries a note explaining why, which you read, edit and approve in your Agent Inbox. It works on its own end to end, or alongside the Ads Uploader web app, where agent-created builds open for you to check and finish and History shows changes from both.
+The deepest Meta Ads connector for AI agents. Works on its own or with the Ads Uploader web app.
+
+Report on, edit and bulk launch Meta ads from Claude, ChatGPT, Grok Build (formerly Cursor), Codex, Antigravity or an always-on agent such as Grok Bot, OpenClaw or Hermes Agent. Launch new ads that copy the settings of an ad you already run, straight from your computer or a Google Drive, Dropbox or Frame.io folder. Build carousels and Multi Media ads, run partnership ads, duplicate ads by post ID while keeping their likes, comments and shares, and edit live campaigns with a preview and undo.
+
+**You set the rules.** Teach your agent your business, how you buy media and your SOPs, and it decides within them. Ads Uploader carries out its changes and adds no AI optimisation or suggestions of its own. Every change your agent proposes carries its note on why, and per ad account you choose whether launches and edits wait in your Agent Inbox, run on their own or stay off.
 
 **Needs an Ads Uploader account and a connected Meta account with the permissions for the work you request. The 7-day free trial (no card) includes full MCP, CLI and API access.**
 
-[See the workflow](https://adsuploader.com/meta-ads-mcp) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
+[How it works](https://adsuploader.com/meta-ads-mcp) · [Pick your app](https://adsuploader.com/meta-ads-mcp#apps) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
 
 ## Install
 
@@ -21,7 +25,7 @@ Run these commands inside Claude Code:
 
 The plugin loads the server from the root `.mcp.json`, the skills from `skills/` and the slash commands from `commands/`. Open `/mcp` and complete Ads Uploader sign-in when authentication is requested.
 
-### Claude.ai, ChatGPT or Cursor custom connector
+### Claude, ChatGPT, Grok Build (formerly Cursor), Codex or Antigravity
 
 Add a custom MCP connector using this URL, then complete sign-in and consent in your browser:
 
@@ -29,9 +33,18 @@ Add a custom MCP connector using this URL, then complete sign-in and consent in 
 https://adsuploader.com/api/mcp
 ```
 
-In Claude.ai, open **Settings > Connectors > Add custom connector**. In ChatGPT, use its custom connector setup if your plan and workspace allow it. In Cursor, add a remote MCP server in settings or use [Add Ads Uploader to Cursor](https://cursor.com/install-mcp?name=ads-uploader&config=eyJ1cmwiOiJodHRwczovL2Fkc3VwbG9hZGVyLmNvbS9hcGkvbWNwIn0%3D).
+Each app has its own page with the exact steps and what to ask first:
 
-For Cursor, you can also add this to `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
+| App | Setup page |
+| --- | --- |
+| Claude (claude.ai, Claude Desktop and Claude Code) | [adsuploader.com/meta-ads-mcp/claude](https://adsuploader.com/meta-ads-mcp/claude) |
+| ChatGPT (the Ads Uploader app) | [adsuploader.com/meta-ads-mcp/chatgpt](https://adsuploader.com/meta-ads-mcp/chatgpt) |
+| Grok Build (formerly Cursor) | [adsuploader.com/meta-ads-mcp/grok-build](https://adsuploader.com/meta-ads-mcp/grok-build) |
+| Codex | [adsuploader.com/meta-ads-mcp/codex](https://adsuploader.com/meta-ads-mcp/codex) |
+| Google Antigravity | [adsuploader.com/meta-ads-mcp/antigravity](https://adsuploader.com/meta-ads-mcp/antigravity) |
+| VS Code, Gemini CLI or any other MCP app | [adsuploader.com/meta-ads-mcp/any-client](https://adsuploader.com/meta-ads-mcp/any-client) |
+
+In Grok Build you can also use [Add Ads Uploader to Grok Build](https://cursor.com/install-mcp?name=ads-uploader&config=eyJ1cmwiOiJodHRwczovL2Fkc3VwbG9hZGVyLmNvbS9hcGkvbWNwIn0%3D), or add this to `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
 
 ```json
 {
@@ -67,9 +80,17 @@ Use either the plugin connection or this direct connection to avoid duplicate to
 
 Agents that can read your files (Claude Code, Codex, Grok Build) launch ads from files on your computer through the hosted connection: they request upload links and send each file up. Chat apps without file access can use Google Drive, Dropbox or Frame.io links instead. If you'd rather point at a folder from your terminal, use the [Ads Uploader CLI](https://adsuploader.com/docs/automation/cli). The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check the connection.
 
-### Grok
+### Always-on agents: Grok Bot, OpenClaw, Hermes Agent and OpenAI dots
 
-See [Connect Ads Uploader to Grok](docs/connect-grok.md) for the custom connector URL, prerequisites and example prompts. That connection is awaiting an end-to-end test.
+Agents that work on their own, from a server or their own cloud computer, sign in with an Ads Uploader API key instead of a browser. Create a key under **Account > MCP, CLI & API** and send it to `https://adsuploader.com/api/mcp` as an `Authorization: Bearer adk_...` header. OpenAI dots connect through the Ads Uploader plugin in ChatGPT instead. Each page shows where the key goes:
+
+- [Grok Bot](https://adsuploader.com/meta-ads-mcp/grok-bot)
+- [OpenClaw](https://adsuploader.com/meta-ads-mcp/openclaw)
+- [Hermes Agent](https://adsuploader.com/meta-ads-mcp/hermes-agent)
+- [OpenAI dots](https://adsuploader.com/meta-ads-mcp/chatgpt-dots)
+- [Any agent on your own server](https://adsuploader.com/meta-ads-mcp/remote-agents)
+
+Keep the key out of chats and repositories. [API keys](https://adsuploader.com/docs/automation/api-keys) explains how to revoke one.
 
 ## Included skills
 
@@ -101,7 +122,9 @@ In Claude Code the plugin adds these commands, namespaced as `/ads-uploader:<nam
 | weekly-review (skill) | Review last week and queue proposals with notes |
 | [inbox](commands/inbox.md) | Show what is waiting in your Agent Inbox and recent agent activity |
 
-## Agent permissions and the Agent Inbox
+## Your rules, your sign-off
+
+Ads Uploader is the hands, not the brain. Your agent reads Meta's data and decides by the rules you give it, in its instructions, memory or skills. Ads Uploader makes no recommendations of its own, and creative enhancements start as your source ad has them, so off stays off.
 
 Each ad account has its own agent settings in the Ads Uploader web app:
 
@@ -112,7 +135,7 @@ Each ad account has its own agent settings in the Ads Uploader web app:
 | Agent Launch | Off, Approval or Allowed |
 | Agent Edit | Off, Approval or Allowed |
 
-With **Approval**, launches, duplications and edit proposals wait in the Agent Inbox until a person approves them. With **Allowed**, launches and direct edits can run without an Inbox decision. Launch and Edit are separate permissions. The agent cannot change these settings through MCP.
+With **Approval**, launches, duplications and edit proposals wait in the [Agent Inbox](https://adsuploader.com/agent-inbox) until a person approves them. With **Allowed**, they run without an Inbox decision. Agent Edit starts on Approval and Agent Launch starts on Allowed; set Launch to Approval if you want launches to wait too. The agent cannot change these settings through MCP.
 
 ## What your agent can do
 
@@ -157,13 +180,13 @@ Facebook post imports for this partnership flow, mixed post and upload batches, 
 - "Put these four videos into one Multi Media ad with a different headline for each."
 - "Duplicate my top ad into the scaling campaign as a new ad set and keep its likes and comments."
 - "Run this creator's Instagram post as a partnership ad with our brand Page."
-- "Review last week's spend, purchases, cost per purchase and ROAS, and queue the changes you recommend with a note for each."
+- "Check last week against the rules in my AGENTS.md and send any changes to my Agent Inbox with a note for each."
 - "What's waiting in my Agent Inbox, and what did you change last week and why?"
 - "Undo yesterday's budget change on the prospecting ad set."
 
 ## Privacy and security
 
-The hosted connector authenticates with OAuth and PKCE. It does not ask you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize.
+The hosted connector authenticates with OAuth and PKCE, or with an Ads Uploader API key for agents that run on their own. It never asks you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize.
 
 Media you supply is staged and processed for your ad account. Disconnect or revoke the connection when you no longer want it to have access. Read [PRIVACY.md](PRIVACY.md) for data handling and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
@@ -171,10 +194,10 @@ This repository contains public documentation, skills and connector configuratio
 
 ## Learn more
 
-- [MCP workflow](https://adsuploader.com/meta-ads-mcp)
-- [MCP setup and documentation](https://adsuploader.com/docs/automation/mcp)
-- [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits)
-- [Insights](https://adsuploader.com/docs/automation/insights)
+- [Meta Ads MCP](https://adsuploader.com/meta-ads-mcp) and [Meta Ads CLI](https://adsuploader.com/meta-ads-cli)
+- [Agent Inbox](https://adsuploader.com/agent-inbox) · [Reporting](https://adsuploader.com/facebook-ads-reporting) · [Editing live ads](https://adsuploader.com/edit-facebook-ads) · [Duplicating ads](https://adsuploader.com/duplicate-facebook-ads)
+- [Google Drive, Dropbox and Frame.io imports](https://adsuploader.com/integrations)
+- [MCP setup and documentation](https://adsuploader.com/docs/automation/mcp) · [API keys](https://adsuploader.com/docs/automation/api-keys) · [Edits and the Agent Inbox](https://adsuploader.com/docs/automation/edits) · [Insights](https://adsuploader.com/docs/automation/insights)
 - [Plans and pricing](https://adsuploader.com/pricing)
 - Support: **support@adsuploader.com**
 

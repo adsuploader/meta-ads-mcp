@@ -1,6 +1,6 @@
 # Ads Uploader
 
-This extension connects to the hosted Ads Uploader MCP server over streamable HTTP with OAuth sign-in. It requires a paid Ads Uploader plan and a connected Meta account.
+This extension connects to the hosted Ads Uploader MCP server over streamable HTTP with OAuth sign-in. It needs an Ads Uploader account (the 7-day free trial includes MCP access) and a connected Meta account. Setup for Gemini CLI and other MCP apps: https://adsuploader.com/meta-ads-mcp/any-client
 
 Use the server to launch new ads that copy a winning ad's settings from Google Drive, Dropbox or Frame.io folders, build carousels and Multi Media ads, run partnership ads, duplicate ads by post ID while keeping engagement, read results, and edit live campaigns with previews and reversible undo. Agent Inbox approvals are set per ad account. Agent-created saved builds open in the Ads Uploader web app, and History retains activity with the agent's notes.
 

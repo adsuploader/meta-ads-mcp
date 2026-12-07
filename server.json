@@ -9,7 +9,7 @@
     "source": "github",
     "id": "1379596928"
   },
-  "version": "0.4.1",
+  "version": "0.4.6",
   "remotes": [
     {
       "type": "streamable-http",
@@ -20,7 +20,7 @@
     {
       "registryType": "npm",
       "identifier": "@adsuploader/mcp",
-      "version": "0.4.1",
+      "version": "0.4.6",
       "transport": {
         "type": "stdio"
       }
