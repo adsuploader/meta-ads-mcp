@@ -12,7 +12,7 @@ The new ads inherit the template's ad set settings, targeting, Page and Instagra
 
 - Confirm `accountId` (`ads_list_accounts` if unknown).
 - Agree what "best" means before you look: lowest cost per purchase, highest ROAS, lowest cost per lead, or most results at an acceptable cost.
-- Agree the window. Use the last 30 days unless the user says otherwise.
+- Agree the date range. Use the last 30 days unless the user says otherwise.
 
 ## 2. Find the winner (skip if the user gave an ad ID)
 

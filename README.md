@@ -10,91 +10,17 @@ Report on, edit and bulk launch Meta ads from Claude, ChatGPT, Grok Build (forme
 
 [How it works](https://adsuploader.com/meta-ads-mcp) · [Pick your app](https://adsuploader.com/meta-ads-mcp#apps) · [MCP setup and docs](https://adsuploader.com/docs/automation/mcp) · [Plans and pricing](https://adsuploader.com/pricing)
 
-## Install
+## Setup
 
-This bundle includes the hosted MCP connection, ten task skills, the full tool reference skill and five slash commands. The hosted server uses streamable HTTP and OAuth sign-in in your browser.
+This plugin includes the hosted Ads Uploader connection, eleven skills and three slash commands. Sign in to Ads Uploader in your browser when Claude asks, then ask Claude to **list my Meta ad accounts** to check the connection.
 
-### Claude Code plugin
+Claude Code can launch ads from files on your computer. In chat, use Google Drive, Dropbox or Frame.io links instead.
 
-Run these commands inside Claude Code:
-
-```text
-/plugin marketplace add adsuploader/meta-ads-mcp
-/plugin install ads-uploader@ads-uploader
-```
-
-The plugin loads the server from the root `.mcp.json`, the skills from `skills/` and the slash commands from `commands/`. Open `/mcp` and complete Ads Uploader sign-in when authentication is requested.
-
-### Claude, ChatGPT, Grok Build (formerly Cursor), Codex or Antigravity
-
-Add a custom MCP connector using this URL, then complete sign-in and consent in your browser:
-
-```text
-https://adsuploader.com/api/mcp
-```
-
-Each app has its own page with the exact steps and what to ask first:
-
-| App | Setup page |
-| --- | --- |
-| Claude (claude.ai, Claude Desktop and Claude Code) | [adsuploader.com/meta-ads-mcp/claude](https://adsuploader.com/meta-ads-mcp/claude) |
-| ChatGPT (the Ads Uploader app) | [adsuploader.com/meta-ads-mcp/chatgpt](https://adsuploader.com/meta-ads-mcp/chatgpt) |
-| Grok Build (formerly Cursor) | [adsuploader.com/meta-ads-mcp/grok-build](https://adsuploader.com/meta-ads-mcp/grok-build) |
-| Codex | [adsuploader.com/meta-ads-mcp/codex](https://adsuploader.com/meta-ads-mcp/codex) |
-| Google Antigravity | [adsuploader.com/meta-ads-mcp/antigravity](https://adsuploader.com/meta-ads-mcp/antigravity) |
-| VS Code, Gemini CLI or any other MCP app | [adsuploader.com/meta-ads-mcp/any-client](https://adsuploader.com/meta-ads-mcp/any-client) |
-
-In Grok Build you can also use [Add Ads Uploader to Grok Build](https://cursor.com/install-mcp?name=ads-uploader&config=eyJ1cmwiOiJodHRwczovL2Fkc3VwbG9hZGVyLmNvbS9hcGkvbWNwIn0%3D), or add this to `~/.cursor/mcp.json` or a project `.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "ads-uploader": {
-      "url": "https://adsuploader.com/api/mcp"
-    }
-  }
-}
-```
-
-The bundle includes `.cursor-plugin/plugin.json`, plus the root Agent Plugins `plugin.json` and `mcp.json` for compatible plugin hosts and directories. Adding only the connector URL connects the tools; it does not install the local skills or commands.
-
-### Gemini CLI extension
-
-```bash
-gemini extensions install https://github.com/adsuploader/meta-ads-mcp
-```
-
-The extension loads `gemini-extension.json`, its hosted MCP server and the guidance in `GEMINI.md`. Complete OAuth sign-in when Gemini CLI requests authentication.
-
-### Claude Code CLI connection
-
-For the hosted tools without the plugin bundle:
-
-```bash
-claude mcp add --transport http ads-uploader https://adsuploader.com/api/mcp
-```
-
-Use either the plugin connection or this direct connection to avoid duplicate tool listings.
-
-### Launching from files on your computer
-
-Agents that can read your files (Claude Code, Codex, Grok Build) launch ads from files on your computer through the hosted connection: they request upload links and send each file up. Chat apps without file access can use Google Drive, Dropbox or Frame.io links instead. If you'd rather point at a folder from your terminal, use the [Ads Uploader CLI](https://adsuploader.com/docs/automation/cli). The hosted connection uses browser OAuth with no token copying. Ask your agent to **list my Meta ad accounts** to check the connection.
-
-### Always-on agents: Grok Bot, OpenClaw, Hermes Agent and OpenAI dots
-
-Agents that work on their own, from a server or their own cloud computer, sign in with an Ads Uploader API key instead of a browser. Create a key under **Account > MCP, CLI & API** and send it to `https://adsuploader.com/api/mcp` as an `Authorization: Bearer adk_...` header. OpenAI dots connect through the Ads Uploader plugin in ChatGPT instead. Each page shows where the key goes:
-
-- [Grok Bot](https://adsuploader.com/meta-ads-mcp/grok-bot)
-- [OpenClaw](https://adsuploader.com/meta-ads-mcp/openclaw)
-- [Hermes Agent](https://adsuploader.com/meta-ads-mcp/hermes-agent)
-- [OpenAI dots](https://adsuploader.com/meta-ads-mcp/chatgpt-dots)
-- [Any agent on your own server](https://adsuploader.com/meta-ads-mcp/remote-agents)
-
-Keep the key out of chats and repositories. [API keys](https://adsuploader.com/docs/automation/api-keys) explains how to revoke one.
+Using another AI app, or need help connecting? See the [setup pages](https://adsuploader.com/meta-ads-mcp#apps).
 
 ## Included skills
 
-Each skill is a step-by-step guide with YAML metadata for skill directories and compatible agents. Each one names the exact tools and parameters to use, the checks to run and what to tell you. You can copy a skill folder into your host's supported skills location.
+Each skill is a step-by-step guide. It names the tools to use, the checks to run and what to tell you.
 
 | Skill | When to use it |
 | --- | --- |
@@ -180,13 +106,13 @@ Facebook post imports for this partnership flow, mixed post and upload batches, 
 - "Put these four videos into one Multi Media ad with a different headline for each."
 - "Duplicate my top ad into the scaling campaign as a new ad set and keep its likes and comments."
 - "Run this creator's Instagram post as a partnership ad with our brand Page."
-- "Check last week against the rules in my AGENTS.md and send any changes to my Agent Inbox with a note for each."
+- "Check last week against the rules in my notes and send any changes to my Agent Inbox with a note for each."
 - "What's waiting in my Agent Inbox, and what did you change last week and why?"
 - "Undo yesterday's budget change on the prospecting ad set."
 
 ## Privacy and security
 
-The hosted connector authenticates with OAuth and PKCE, or with an Ads Uploader API key for agents that run on their own. It never asks you to paste Meta access tokens. It works through the Ads Uploader account and connected Meta permissions you authorize.
+You sign in to Ads Uploader in your browser. The connector never asks you to paste anything from your Meta account. It works through the Ads Uploader account and connected Meta permissions you authorize.
 
 Media you supply is staged and processed for your ad account. Disconnect or revoke the connection when you no longer want it to have access. Read [PRIVACY.md](PRIVACY.md) for data handling and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
@@ -205,8 +131,8 @@ This repository contains public documentation, skills and connector configuratio
 
 The documentation, examples, skills and connector configuration explicitly listed in [LICENSE-SCOPE.md](LICENSE-SCOPE.md) are available under the [MIT License](LICENSE). Retain the license and copyright notice when reusing those files. The manifest's `license` field refers to this public connector package.
 
-Ads Uploader's hosted service, application, backend, MCP server implementation, API and CLI implementation, and separately distributed npm packages are outside this license. Service use remains subject to your subscription, permissions and [Terms of Service](https://adsuploader.com/terms-of-service).
+Ads Uploader's hosted service, application, MCP server, API and CLI, and separately distributed packages are outside this license. Service use remains subject to your subscription, permissions and [Terms of Service](https://adsuploader.com/terms-of-service).
 
-The `assets/` directory, logos, brand artwork and trademarks are excluded. No right to imply affiliation or endorsement is granted.
+Logos, brand artwork and trademarks are excluded. No right to imply affiliation or endorsement is granted.
 
 The MIT licence covers only the files listed in LICENSE-SCOPE.md. Logos, brand artwork and the Ads Uploader service are excluded.

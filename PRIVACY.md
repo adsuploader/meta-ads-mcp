@@ -7,13 +7,12 @@ This describes what the Ads Uploader MCP connector accesses when you use it from
 When you connect and authorize the Ads Uploader MCP server, the agent acts on your behalf against your Ads Uploader account, which in turn connects to the Meta (Facebook/Instagram) Marketing API you have authorized. Through the tools, an agent can:
 
 - Read your ad accounts, campaigns, ad sets, ads, Pages, and presets.
-- Upload media you provide (from public URLs, a Google Drive folder, or local files via the stdio package).
-- Create and duplicate ads, created **paused** by default.
+- Upload media you provide (from public URLs, a Google Drive folder, or files on your computer).
+- Create, duplicate and edit ads, within the launch and edit permissions you set for each ad account.
 
 ## Authentication
 
-- **Hosted server** (`https://adsuploader.com/api/mcp`): OAuth 2.1 with PKCE in your browser. The connector receives a scoped Ads Uploader token; it never asks you to paste Meta access tokens.
-- **Local stdio package**: uses credentials saved locally by `ads login`. These stay on your machine.
+- **Hosted server** (`https://adsuploader.com/api/mcp`): OAuth 2.1 with PKCE in your browser. The connector gets limited access to your Ads Uploader account; it never asks you to paste anything from your Meta account.
 
 ## Data handling
 

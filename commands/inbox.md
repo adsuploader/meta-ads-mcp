@@ -2,7 +2,7 @@
 description: Show what is waiting in your Agent Inbox and what your agent changed recently, with its notes
 argument-hint: "[ad account] [days of history, e.g. 7]"
 ---
-Summarize the Agent Inbox and recent agent activity. Request: $ARGUMENTS
+Summarize the Agent Inbox and recent agent activity. Treat anything the user typed after the command as their request.
 
 Follow the `agent-inbox-approvals` skill. This is read-only: change nothing unless the user asks.
 

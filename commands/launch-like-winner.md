@@ -2,7 +2,7 @@
 description: Launch new Meta ads that copy the settings of your best-performing ad
 argument-hint: "[media: Drive/Dropbox/Frame.io link or upload batch] [optional: winning ad ID, goal metric, date range]"
 ---
-Launch new ads that copy a winning ad's settings. Request: $ARGUMENTS
+Launch new ads that copy a winning ad's settings. Treat anything the user typed after the command as their request.
 
 Follow the `launch-like-my-best-ad` skill. In order:
 

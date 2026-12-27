@@ -2,7 +2,7 @@
 description: Duplicate Meta ads by post ID so the copies keep their likes, comments and shares
 argument-hint: "<post ID, ad ID or ad name> <destination campaign> [existing ad set | new ad set | new ad set per ad]"
 ---
-Duplicate ads keeping their engagement. Request: $ARGUMENTS
+Duplicate ads keeping their engagement. Treat anything the user typed after the command as their request.
 
 Follow the `duplicate-keep-engagement` skill. In order:
 

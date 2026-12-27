@@ -1,7 +1,7 @@
 {
   "name": "ads-uploader",
   "displayName": "Ads Uploader for Meta Ads",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "The deepest Meta Ads connector for AI agents, working on its own or with the Ads Uploader web app: launch ads from a winning ad's settings, import Drive, Dropbox or Frame.io folders, duplicate keeping engagement, approve in your Agent Inbox.",
   "author": {
     "name": "Pingzu Digital LLC",
