@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adsuploader/.github/main/assets/meta-ads-mcp.png" alt="Meta Ads MCP by Ads Uploader" width="100%">
+</p>
+
 # Ads Uploader: Meta Ads MCP
 
 The deepest Meta Ads connector for AI agents. Works on its own or with the Ads Uploader web app.
